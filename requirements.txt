@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+opencv-python-headless
+pymupdf
+pillow
+rapidocr-onnxruntime
+vietocr
+pytest
+httpx
