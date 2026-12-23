@@ -10,10 +10,13 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 
 from app.schemas import Field, OcrLine
-from app.text import fold_text, fold_with_offsets, normalize_text, parse_date
+from app.text import find_label, fold_text, normalize_text, parse_date
 
 ENGLISH_WORDS = ("no", "full", "name", "date", "of", "birth", "ofbirth", "sex", "nationality", "place",
-                 "origin", "oforigin", "residence", "ofresidence", "expiry", "ofexpiry")
+                 "origin", "oforigin", "residence", "ofresidence", "expiry", "ofexpiry",
+                 "expires", "address", "class")
+LABEL_MARKS = " :;.-"
+LICENSE_CLASS = r"\b(?:A[1-4]?|B[12E]?|C1E|C[1E]?|D[12]E|D[12E]?|F[BCDE]2?)\b"
 
 
 @dataclass
@@ -39,45 +42,32 @@ def is_watermark(line: OcrLine) -> bool:
     return fold_text(line.text).strip(" .:-") == "mau"
 
 
-def find_label(text: str, alias: str) -> tuple[int, int] | None:
-    """Tìm nhãn trong dòng, bỏ qua dấu, khoảng trắng và cho phép sai một ký tự ở nhãn dài."""
-    folded, offsets = fold_with_offsets(text)
-    letters = [i for i, char in enumerate(folded) if char.isalnum()]
-    target = [char for char in fold_text(alias) if char.isalnum()]
-    size = len(target)
-    allowed_errors = 1 if size >= 8 else 0
-    for start in range(len(letters) - size + 1):
-        first = letters[start]
-        last = letters[start + size - 1]
-        if first > 0 and folded[first - 1].isalnum():
-            continue
-        rest = folded[last + 1:]
-        if rest[:1].isalpha():
-            continue
-        if size <= 2 and (start > 0 or not re.match(r"\s*([:./]|\d{12}|$)", rest)):
-            continue
-        errors = sum(folded[letters[start + i]] != target[i] for i in range(size))
-        if errors <= allowed_errors:
-            return offsets[first], offsets[last] + 1
-    return None
+def is_english_label(word: str) -> bool:
+    """Từ thuộc phần nhãn tiếng Anh, kể cả khi OCR đọc sai vài ký tự."""
+    word = word.lower()
+    # "of origin", "of birth" hay bị đọc dính và sai; tiếng Việt không có từ bắt đầu bằng "of".
+    if word.startswith("of"):
+        return True
+    similar = max(SequenceMatcher(None, word, item).ratio() for item in ENGLISH_WORDS)
+    return similar >= (1.0 if len(word) <= 4 else 0.75)
 
 
 def strip_english(text: str) -> str:
-    """Bỏ phần nhãn tiếng Anh như "/ Full name:" đứng trước giá trị."""
-    rest = text.lstrip()
-    if not rest.startswith("/"):
-        return rest.strip(" :.-")
-    rest = rest[1:]
-    while True:
-        word = re.match(r"[\s.:]*([A-Za-z]+)", rest)
-        if not word:
-            break
-        name = word.group(1).lower()
-        similar = max(SequenceMatcher(None, name, item).ratio() for item in ENGLISH_WORDS)
-        if similar < (1.0 if len(name) <= 4 else 0.75):
+    """Bỏ phần nhãn tiếng Anh như "/ Full name:" đứng trước giá trị.
+
+    Dấu "/" in nghiêng trên thẻ thật hay bị đọc thành "I", "l", "1", "7", "|" hoặc mất hẳn.
+    """
+    separator = re.match(r"\s*(?:/|[Il17|](?=\s))?", text)
+    rest = text[separator.end():]
+    found = False
+    while word := re.match(r"[\s.:]*([A-Za-z]+)(?!\w)", rest):
+        if not is_english_label(word.group(1)):
             break
         rest = rest[word.end():]
-    return rest.strip(" :.-")
+        found = True
+    if not found and separator.group().strip() != "/":
+        return text.strip(LABEL_MARKS)
+    return rest.strip(LABEL_MARKS)
 
 
 def split_line(line: OcrLine, index: int, labels: dict[str, tuple[str, ...]]) -> list[Segment]:
@@ -111,11 +101,12 @@ def split_lines(lines: list[OcrLine], labels: dict[str, tuple[str, ...]]) -> lis
     return sorted(segments, key=lambda item: (item.page, item.y0, item.x0))
 
 
-def next_below(current: Segment, left: float, segments: list[Segment], max_gap: float, height: float) -> Segment | None:
+def next_below(current: Segment, left: float, segments: list[Segment], max_gap: float, height: float,
+               indent: float) -> Segment | None:
     """Đoạn gần nhất bên dưới trong cùng cột. Gặp nhãn khác thì dừng."""
     below = [item for item in segments
              if item.page == current.page and item.y0 > current.y0 + height * 0.5
-             and item.y0 - current.y1 <= max_gap and abs(item.x0 - left) <= height * 2]
+             and item.y0 - current.y1 <= max_gap and abs(item.x0 - left) <= indent]
     nearest = min(below, key=lambda item: item.y0, default=None)
     return nearest if nearest and nearest.label is None else None
 
@@ -132,13 +123,15 @@ def next_right(current: Segment, segments: list[Segment], height: float) -> Segm
 
 def read_value(label: Segment, segments: list[Segment], height: float, kind: str) -> tuple[str, list[int]]:
     """Đọc giá trị của một nhãn, trả về chữ và các dòng OCR đã dùng."""
-    multiline = kind == "multiline"
+    multiline = kind in ("multiline", "indented")
+    # Địa chỉ trên giấy phép lái xe in lùi vào so với nhãn.
+    indent = height * (6 if kind == "indented" else 2)
     parts = [label.text] if convert(label.text, kind) else []
     used = [label.line_index]
     current = label
     if not parts:
         right = next_right(label, segments, height)
-        below = next_below(label, label.x0, segments, height * 2, height)
+        below = next_below(label, label.x0, segments, height * 2, height, indent)
         found = next((item for item in (right, below) if item and convert(item.text, kind)), None)
         if not found:
             return "", used
@@ -146,7 +139,7 @@ def read_value(label: Segment, segments: list[Segment], height: float, kind: str
         used.append(found.line_index)
         current = found
     while multiline:
-        found = next_below(current, label.x0, segments, height * 1.2, height)
+        found = next_below(current, label.x0, segments, height * 1.2, height, indent)
         if not found:
             break
         parts.append(found.text)
@@ -170,6 +163,13 @@ def convert(value: str, kind: str) -> str | None:
     if kind == "id_number":
         digits = value.replace(" ", "")
         return digits if re.fullmatch(r"\d{12}", digits) else None
+    if kind == "nationality" and fold_text(value) == "viet":
+        return "Việt Nam"
+    if kind == "expiry":
+        return "Không thời hạn" if "khong thoi han" in fold_text(value) else parse_date(value)
+    if kind == "license_class":
+        classes = re.findall(LICENSE_CLASS, re.sub(r"\bA[Il]\b", "A1", value))
+        return ", ".join(dict.fromkeys(classes)) or None
     if kind == "name":
         return fix_name_case(value) if value and not re.search(r"\d", value) else None
     return value or None

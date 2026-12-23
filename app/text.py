@@ -1,6 +1,7 @@
 import re
 import unicodedata
 from datetime import date
+from difflib import SequenceMatcher
 
 
 def normalize_text(text: str) -> str:
@@ -38,13 +39,21 @@ def find_label(text: str, alias: str) -> tuple[int, int] | None:
         if first > 0 and folded[first - 1].isalnum():
             continue
         rest = folded[last + 1:]
-        if rest[:1].isalpha():
+        # Nhãn tiếng Anh có thể dính liền: "Ngày sinhDate of Birth".
+        if rest[:1].isalpha() and not re.match(r"date|expires|full|address|class|nationality|place|sex", rest):
             continue
-        if size <= 2 and (start > 0 or not re.match(r"\s*([:./]|\d{12}|$)", rest)):
+        if size <= 2 and (start > 0 or not re.match(r"\s*([:./]|[il17|]?\s*no\b|\d{12}|$)", rest)):
             continue
         errors = sum(folded[letters[start + i]] != target[i] for i in range(size))
         if errors <= allowed_errors:
             return offsets[first], offsets[last] + 1
+    # Nhãn dài ở đầu dòng bị thừa hoặc thiếu ký tự, ví dụ "Nơi thường trúi".
+    words = list(re.finditer(r"\w+", folded))[:len(fold_text(alias).split())]
+    if size >= 11 and words and words[0].start() == 0:
+        start, stop = words[0].start(), words[-1].end()
+        found = "".join(char for char in folded[start:stop] if char.isalnum())
+        if SequenceMatcher(None, found, "".join(target)).ratio() >= 0.92:
+            return offsets[start], offsets[stop - 1] + 1
     return None
 
 

@@ -1,9 +1,9 @@
 {
   "n": 4,
   "document_type_accuracy": 1.0,
-  "cer_on_field_values": 0.03015873015873016,
-  "wer_on_field_values": 0.06870229007633588,
-  "seconds_per_document": 15.622131725016516,
+  "cer_on_field_values": 0.01904761904761905,
+  "wer_on_field_values": 0.03816793893129771,
+  "seconds_per_document": 20.39292062498862,
   "document_type_metrics": {
     "administrative": {
       "tp": 2,
@@ -64,12 +64,12 @@
       "f1": 1.0
     },
     "place": {
-      "tp": 1,
-      "fp": 1,
-      "fn": 1,
-      "precision": 0.5,
-      "recall": 0.5,
-      "f1": 0.5
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
     },
     "recipients": {
       "tp": 1,
@@ -112,12 +112,12 @@
       "f1": 1.0
     },
     "full_name": {
-      "tp": 1,
-      "fp": 1,
-      "fn": 1,
-      "precision": 0.5,
-      "recall": 0.5,
-      "f1": 0.5
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
     },
     "nationality": {
       "tp": 2,
@@ -217,27 +217,15 @@
     },
     {
       "file": "decision.png",
-      "field": "place",
-      "expected": "Đồi Thông",
-      "got": "Đổi Thông"
-    },
-    {
-      "file": "decision.png",
       "field": "recipients",
       "expected": "Như Điều 1; Lưu: VT",
       "got": "Như điều 1; Lưu: VT"
     },
     {
       "file": "birth.png",
-      "field": "full_name",
-      "expected": "PHAN TUỆ LÂM",
-      "got": "phan tuệ lâm"
-    },
-    {
-      "file": "birth.png",
       "field": "mother_full_name",
       "expected": "LƯƠNG THỊ HÀ",
-      "got": "Lương THị Hà"
+      "got": "lương thị hà"
     }
   ],
   "documents": [
@@ -245,7 +233,7 @@
       "file": "letter.png",
       "expected_type": "administrative",
       "got_type": "administrative",
-      "seconds": 25.663366200053133,
+      "seconds": 33.72405969991814,
       "fields": {
         "issuing_body": "CỤC THỦY LỢI MIỀN BẮC",
         "number_symbol": "1208/TLMB-KHTC",
@@ -273,7 +261,7 @@
       "file": "decision.png",
       "expected_type": "administrative",
       "got_type": "administrative",
-      "seconds": 14.94451790000312,
+      "seconds": 19.119729800033383,
       "fields": {
         "issuing_body": "TRƯỜNG THPT ĐỒI THÔNG",
         "number_symbol": "36/QĐ-THPTĐT",
@@ -288,7 +276,7 @@
       "predicted": {
         "issuing_body": "TRƯỜNG THPT ĐỒI THÔNG",
         "number_symbol": "36/QĐ-THPTĐT",
-        "place": "Đổi Thông",
+        "place": "Đồi Thông",
         "issue_date": "2025-10-09",
         "document_type": "quyết định",
         "summary": "Về việc khen thưởng học sinh có thành tích xuất sắc học kỳ I năm học 2025 - 2026",
@@ -301,7 +289,7 @@
       "file": "cccd.png",
       "expected_type": "citizen_id",
       "got_type": "citizen_id",
-      "seconds": 8.040800499962643,
+      "seconds": 10.500629600021057,
       "fields": {
         "number": "000987654321",
         "full_name": "ĐẶNG HOÀNG YẾN NHI",
@@ -327,7 +315,7 @@
       "file": "birth.png",
       "expected_type": "birth_certificate",
       "got_type": "birth_certificate",
-      "seconds": 13.839842300047167,
+      "seconds": 18.227263399981894,
       "fields": {
         "number": "58/2023",
         "full_name": "PHAN TUỆ LÂM",
@@ -342,14 +330,14 @@
       },
       "predicted": {
         "number": "58/2023",
-        "full_name": "phan tuệ lâm",
+        "full_name": "PHAN TUỆ LÂM",
         "date_of_birth": "2023-09-21",
         "sex": "Nam",
         "place_of_birth": "Trạm y tế xã Suối Hoa, tỉnh Bắc Sơn",
         "ethnicity": "Tày",
         "nationality": "Việt Nam",
         "father_full_name": "PHAN VĂN KIÊN",
-        "mother_full_name": "Lương THị Hà",
+        "mother_full_name": "lương thị hà",
         "registration_date": "2023-10-05"
       }
     }

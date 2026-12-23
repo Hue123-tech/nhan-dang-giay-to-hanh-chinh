@@ -21,6 +21,7 @@ from pydantic import BaseModel
 
 from app import storage
 from app.schemas import DocType
+from app.text import fold_text
 from app.worker import OcrWorker
 
 MAX_UPLOAD = 15 * 1024 * 1024
@@ -139,7 +140,9 @@ def save_fields(doc_id: str, body: FieldUpdate):
         field = fields.get(name)
         if not field:
             continue
-        if value and is_date_field(name):
+        if name == "valid_until" and fold_text(value or "") == "khong thoi han":
+            body.fields[name] = "Không thời hạn"
+        elif value and is_date_field(name):
             if not re.fullmatch(r"\d{2}/\d{2}/\d{4}", value):
                 raise HTTPException(422, "Ngày chưa đúng. Nhập theo dạng ngày/tháng/năm, ví dụ 05/03/2024.")
             try:
@@ -191,7 +194,7 @@ def export_csv(search: str = "", doc_type: str = "", status: str = ""):
     rows = storage.list_documents(search.strip(), doc_type, status)
     output = io.StringIO(newline="")
     writer = csv.writer(output)
-    type_names = {"administrative": "Văn bản hành chính", "citizen_id": "Căn cước công dân", "birth_certificate": "Giấy khai sinh", "unknown": "Chưa xác định"}
+    type_names = {"administrative": "Văn bản hành chính", "citizen_id": "Căn cước công dân", "birth_certificate": "Giấy khai sinh", "driver_license": "Giấy phép lái xe", "unknown": "Chưa xác định"}
     detail = {row["id"]: storage.get(row["id"]) for row in rows}
     rows = [row for row in rows if detail[row["id"]] is not None]
     columns = {}

@@ -19,6 +19,7 @@ TYPE_NAMES = {
     "administrative": "Văn bản hành chính",
     "citizen_id": "Căn cước công dân",
     "birth_certificate": "Giấy khai sinh",
+    "driver_license": "Giấy phép lái xe",
 }
 
 

@@ -11,16 +11,16 @@ SAMPLES = ROOT / "samples"
 
 def test_generated_samples_have_expected_types_fields_and_layouts():
     documents = json.loads((SAMPLES / "ground_truth.json").read_text(encoding="utf-8"))
-    assert len(documents) == 18
+    assert len(documents) == 24
     assert {kind: sum(d["type"] == kind for d in documents) for kind in
-            ("administrative", "citizen_id", "birth_certificate")} == {
-                "administrative": 6, "citizen_id": 6, "birth_certificate": 6,
+            ("administrative", "citizen_id", "birth_certificate", "driver_license")} == {
+                "administrative": 6, "citizen_id": 6, "birth_certificate": 6, "driver_license": 6,
             }
     assert not any(term in json.dumps(documents, ensure_ascii=False).casefold()
                    for term in ("hư cấu", "thử nghiệm"))
     for document in documents:
         image = Image.open(SAMPLES / document["file"])
-        expected = (1200, 760) if document["type"] == "citizen_id" else (1240, 1754)
+        expected = (1800, 1500) if document["type"] in ("citizen_id", "driver_license") else (1240, 1754)
         assert image.size == expected
         assert document["line_texts"]
         assert all(isinstance(value, str) and value for value in document["fields"].values())
@@ -32,7 +32,7 @@ def test_ground_truth_dates_are_iso_and_identity_numbers_start_with_zeroes():
     for document in documents:
         dates = [value for key, value in document["fields"].items() if key.endswith("date") or key in
                  ("date_of_birth", "valid_until", "issue_date")]
-        assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) for value in dates)
+        assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) or value == "Không thời hạn" for value in dates)
         if document["type"] == "citizen_id":
             assert re.fullmatch(r"000\d{9}", document["fields"]["number"])
 

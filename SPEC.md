@@ -8,6 +8,7 @@ Các loại được hỗ trợ:
 
 - Văn bản hành chính: cơ quan ban hành, số/ký hiệu, địa danh, ngày ban hành, loại văn bản, trích yếu, nơi nhận, người ký, chức vụ.
 - Căn cước công dân: số, họ tên, ngày sinh, giới tính, quốc tịch, quê quán, nơi thường trú, có giá trị đến.
+- Giấy phép lái xe: số, họ tên, ngày sinh, quốc tịch, nơi cư trú, hạng, ngày cấp, có giá trị đến (ngày hoặc "Không thời hạn").
 - Giấy khai sinh: số, họ tên, ngày sinh, giới tính, nơi sinh, dân tộc, quốc tịch, họ tên cha, họ tên mẹ, ngày đăng ký.
 
 ## Cách dùng

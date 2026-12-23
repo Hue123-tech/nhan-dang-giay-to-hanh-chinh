@@ -42,3 +42,33 @@ def test_birth_certificate_parent_fields_and_dates():
     assert data["father_full_name"].value == "Nguyễn Văn B"
     assert data["mother_full_name"].value == "Trần Thị C"
     assert data["registration_date"].value == "2020-03-05"
+
+
+def test_real_card_layout_with_misread_slashes():
+    """Bố cục thẻ thật: dấu "/" bị đọc thành "I" hoặc "1", giá trị lệch hàng với nhãn."""
+    def at(text, x0, y0, x1, y1):
+        return OcrLine(text=text, bbox=BBox(x0=x0, y0=y0, x1=x1, y1=y1), confidence=0.9, page=0)
+
+    lines = [
+        at("CĂN CƯỚC CÔNG DÂN", 629, 332, 1683, 435),
+        at("000111222333", 872, 582, 1597, 669),
+        at("Số 1 No.", 633, 603, 844, 661),
+        at("Họ và tên I Full name;", 633, 697, 1143, 761),
+        at("ĐỖ THỊ MẪU", 636, 762, 1544, 862),
+        at("Ngày sinh/ Date of birth", 630, 864, 1210, 929),
+        at("04/05/2001", 1285, 882, 1641, 941),
+        at("Nữ Quốc tịch / Nationality: Việt Nam", 1034, 952, 2100, 1029),
+        at("Giới tính/Sex", 636, 966, 1062, 1014),
+        at("Quê quán I Place ofongm", 634, 1057, 1247, 1120),
+        at("Xã Bình An, Đông Phú", 643, 1124, 1670, 1188),
+        at("Nơi thường trú I Place of residence: Thôn Trung", 618, 1177, 1985, 1299),
+        at("Có giá trị đến 04/05/2026", 56, 1218, 637, 1300),
+        at("Date of expiry", 58, 1278, 310, 1329),
+        at("Xã Bình An, Đông Phú", 643, 1294, 1676, 1362),
+    ]
+    values = {field.name: field.value for field in extract(lines, DocType.citizen_id).fields}
+    assert values == {
+        "number": "000111222333", "full_name": "ĐỖ THỊ MẪU", "date_of_birth": "2001-05-04", "sex": "Nữ",
+        "nationality": "Việt Nam", "place_of_origin": "Xã Bình An, Đông Phú",
+        "place_of_residence": "Thôn Trung Xã Bình An, Đông Phú", "valid_until": "2026-05-04",
+    }

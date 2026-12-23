@@ -2,7 +2,7 @@ const rows = document.querySelector("#rows");
 const empty = document.querySelector("#empty");
 const message = document.querySelector("#message");
 const fileInput = document.querySelector("#file-input");
-const typeNames = { administrative: "Văn bản hành chính", citizen_id: "Căn cước công dân", birth_certificate: "Giấy khai sinh", unknown: "Chưa xác định" };
+const typeNames = { administrative: "Văn bản hành chính", citizen_id: "Căn cước công dân", birth_certificate: "Giấy khai sinh", driver_license: "Giấy phép lái xe", unknown: "Chưa xác định" };
 
 function dateText(value) {
   const date = new Date(value);

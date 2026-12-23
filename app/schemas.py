@@ -21,6 +21,7 @@ class DocType(StrEnum):
     administrative = "administrative"
     citizen_id = "citizen_id"
     birth_certificate = "birth_certificate"
+    driver_license = "driver_license"
     unknown = "unknown"
 
 

@@ -10,6 +10,10 @@ from pathlib import Path
 from threading import RLock
 from uuid import uuid4
 
+import cv2
+import numpy as np
+
+from app import qr
 from app.schemas import OcrLine
 
 _lock = RLock()
@@ -172,6 +176,10 @@ def reextract_type(doc_id: str, doc_type: str) -> bool:
             return False
         lines = [OcrLine.model_validate(value) for value in item["lines"]]
         result = extract(lines, DocType(doc_type))
+        page = read_page(doc_id, 0) if doc_type == DocType.citizen_id else None
+        image = cv2.imdecode(np.frombuffer(page, np.uint8), cv2.IMREAD_COLOR) if page else None
+        if image is not None:
+            qr.apply(result.fields, qr.read(image))
         return save_result(doc_id, result, lines)
 
 

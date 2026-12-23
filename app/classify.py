@@ -9,6 +9,7 @@ KEYWORDS = {
     DocType.administrative: (("quyet dinh", 3), ("cong van", 3), ("thong bao", 3), ("noi nhan", 2), ("so ky hieu", 2), ("uy ban nhan dan", 2)),
     DocType.citizen_id: (("can cuoc cong dan", 4), ("can cuoc", 3), ("so dinh danh ca nhan", 3), ("noi cu tru", 2), ("que quan", 1), ("noi thuong tru", 2)),
     DocType.birth_certificate: (("giay khai sinh", 4), ("trich luc khai sinh", 4), ("ho ten cha", 2), ("ho ten me", 2), ("ngay dang ky", 2)),
+    DocType.driver_license: (("giay phep lai xe", 5), ("driver's license", 3), ("hang/class", 2)),
 }
 
 
@@ -42,6 +43,9 @@ def classify(lines: list[OcrLine]) -> tuple[DocType, float]:
         for kind, keywords in KEYWORDS.items():
             for keyword, weight in keywords:
                 if kind == DocType.administrative and keyword in ("quyet dinh", "cong van", "thong bao") and len(text.split()) > 4:
+                    continue
+                # Văn bản khác có thể nhắc đến giấy phép lái xe trong câu dài.
+                if kind == DocType.driver_license and len(text.split()) > 7:
                     continue
                 quality = _match(text, keyword)
                 if quality >= 0.78:

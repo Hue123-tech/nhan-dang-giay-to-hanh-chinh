@@ -2,6 +2,8 @@
 
 Ứng dụng chạy trên máy để đọc ảnh JPG, PNG hoặc PDF, nhận dạng dòng chữ, đoán loại giấy tờ và điền các trường thông tin. Người dùng có thể kiểm tra, sửa, đổi loại, xuất JSON hoặc CSV và xóa giấy tờ.
 
+Hỗ trợ bốn loại: căn cước công dân, giấy phép lái xe, giấy khai sinh và văn bản hành chính.
+
 ## Yêu cầu
 
 - Windows, Python 3.12 và môi trường ảo `.venv`
@@ -34,7 +36,7 @@ Các bài kiểm tra dùng OCR giả. Bài kiểm tra tải mô hình thật đ�
 - `app/`: API, SQLite, worker, tiền xử lý, OCR và trích xuất
 - `app/static/`: hai trang HTML, CSS và JavaScript thuần
 - `scripts/`: tải mô hình, tạo ảnh mẫu, đo độ chính xác
-- `samples/`: 18 ảnh mẫu tự tạo, dữ liệu giả, kèm đáp án
+- `samples/`: 24 ảnh mẫu tự tạo, dữ liệu giả, kèm đáp án
 - `samples_bo_cuc_khac/`: 4 ảnh tự tạo có cách trình bày khác
 - `tests/`: kiểm tra API, lưu trữ và pipeline
 - [Báo cáo đánh giá](reports/evaluation.md): kết quả trên dữ liệu mẫu
@@ -46,7 +48,7 @@ Các bài kiểm tra dùng OCR giả. Bài kiểm tra tải mô hình thật đ�
 .\.venv\Scripts\python.exe scripts/evaluate.py
 ```
 
-Lệnh này đọc 18 ảnh trong `samples/` bằng mô hình thật và ghi kết quả vào `reports/`, mất khoảng 5 đến 10 phút.
+Lệnh này đọc 24 ảnh trong `samples/` bằng mô hình thật và ghi kết quả vào `reports/`, mất khoảng 5 đến 10 phút.
 
 ## Giới hạn
 

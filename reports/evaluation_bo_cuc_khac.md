@@ -1,4 +1,4 @@
-# Ảnh bố cục khác
+# Kết quả đánh giá trên ảnh bố cục khác
 
 Số liệu dưới đây đến từ ảnh tổng hợp và không đại diện cho ảnh scan thật.
 
@@ -7,19 +7,19 @@ Số liệu dưới đây đến từ ảnh tổng hợp và không đại diệ
 | Chỉ số | Giá trị |
 |---|---:|
 | Nhận đúng loại giấy tờ | 100,0% |
-| Trường đúng hoàn toàn | 31/36 (86,1%) |
-| F1 trên tất cả các trường | 86,1% |
-| CER trên giá trị trường | 3,0% |
-| WER trên giá trị trường | 6,9% |
-| Thời gian mỗi giấy tờ | 15,6 giây |
+| Trường đúng hoàn toàn | 33/36 (91,7%) |
+| F1 trên tất cả các trường | 91,7% |
+| CER trên giá trị trường | 1,9% |
+| WER trên giá trị trường | 3,8% |
+| Thời gian mỗi giấy tờ | 20,4 giây |
 
 ## Trích xuất theo loại giấy tờ
 
 | Loại | Đúng | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|
-| Văn bản hành chính | 15/18 | 83,3% | 83,3% | 83,3% |
+| Văn bản hành chính | 16/18 | 88,9% | 88,9% | 88,9% |
 | Căn cước công dân | 8/8 | 100,0% | 100,0% | 100,0% |
-| Giấy khai sinh | 8/10 | 80,0% | 80,0% | 80,0% |
+| Giấy khai sinh | 9/10 | 90,0% | 90,0% | 90,0% |
 
 ## Trích xuất theo trường
 
@@ -29,13 +29,13 @@ Số liệu dưới đây đến từ ảnh tổng hợp và không đại diệ
 | issue_date | 2/2 | 100,0% | 100,0% | 100,0% |
 | issuing_body | 2/2 | 100,0% | 100,0% | 100,0% |
 | number_symbol | 2/2 | 100,0% | 100,0% | 100,0% |
-| place | 1/2 | 50,0% | 50,0% | 50,0% |
+| place | 2/2 | 100,0% | 100,0% | 100,0% |
 | recipients | 1/2 | 50,0% | 50,0% | 50,0% |
 | signer | 2/2 | 100,0% | 100,0% | 100,0% |
 | signer_title | 1/2 | 50,0% | 50,0% | 50,0% |
 | summary | 2/2 | 100,0% | 100,0% | 100,0% |
 | date_of_birth | 2/2 | 100,0% | 100,0% | 100,0% |
-| full_name | 1/2 | 50,0% | 50,0% | 50,0% |
+| full_name | 2/2 | 100,0% | 100,0% | 100,0% |
 | nationality | 2/2 | 100,0% | 100,0% | 100,0% |
 | number | 2/2 | 100,0% | 100,0% | 100,0% |
 | place_of_origin | 1/1 | 100,0% | 100,0% | 100,0% |
@@ -53,7 +53,5 @@ Số liệu dưới đây đến từ ảnh tổng hợp và không đại diệ
 | Tệp | Trường | Đúng ra là | Máy đọc |
 |---|---|---|---|
 | letter.png | signer_title | TL. CỤC TRƯỞNG TRƯỞNG PHÒNG KẾ HOẠCH | TL. CỤC TRƯỞNG TRƯỞNG PHÒNG KÊ HOẠCH |
-| decision.png | place | Đồi Thông | Đổi Thông |
 | decision.png | recipients | Như Điều 1; Lưu: VT | Như điều 1; Lưu: VT |
-| birth.png | full_name | PHAN TUỆ LÂM | phan tuệ lâm |
-| birth.png | mother_full_name | LƯƠNG THỊ HÀ | Lương THị Hà |
+| birth.png | mother_full_name | LƯƠNG THỊ HÀ | lương thị hà |

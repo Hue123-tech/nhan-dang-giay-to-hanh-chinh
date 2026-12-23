@@ -1,4 +1,4 @@
-"""Generate fictional scanned-paper samples for OCR development."""
+"""Tạo ảnh giấy tờ giả để thử OCR: bản scan văn bản, giấy khai sinh và ảnh chụp thẻ."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import json
 import random
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -164,42 +165,81 @@ def draw_administrative(index: int) -> tuple[Image.Image, dict[str, str], list[s
     return image, fields, lines
 
 
+def sans(size: int, face: str = "regular") -> ImageFont.FreeTypeFont:
+    name = {"regular": "arial", "bold": "arialbd", "italic": "ariali"}[face]
+    return ImageFont.truetype(f"C:/Windows/Fonts/{name}.ttf", size)
+
+
+def card_background(seed: int, colors: tuple, size: tuple[int, int] = (1600, 1009)) -> Image.Image:
+    """Nền chuyển màu với đường lượn sóng, làm chữ khó đọc gần như trên thẻ nhựa."""
+    rng = np.random.default_rng(seed)
+    x, y = np.meshgrid(np.linspace(0, 1, size[0]), np.linspace(0, 1, size[1]))
+    blend = np.exp(-((x - 0.5) ** 2 / 0.06 + (y - 0.5) ** 2 / 0.25))[:, :, None]
+    base = np.array(colors[0]) * (1 - blend) + np.array(colors[1]) * blend
+    phase = rng.uniform(0, 6)
+    waves = np.sin(90 * np.hypot(x - 0.75, (y - 0.5) * 0.63) + phase) + np.sin(150 * (y + 0.04 * np.sin(14 * x + phase)))
+    base += waves[:, :, None] * np.array(colors[2])
+    return Image.fromarray(np.uint8(np.clip(base, 0, 255)))
+
+
+def put(draw: ImageDraw.ImageDraw, x: int, y: int, text: str, face: ImageFont.FreeTypeFont, color: tuple,
+        anchor: str = "lm") -> float:
+    """Viết chữ theo tâm dòng, trả về vị trí cuối dòng."""
+    draw.text((x, y), text, font=face, fill=color, anchor=anchor)
+    return x + draw.textlength(text, font=face)
+
+
+def label(draw: ImageDraw.ImageDraw, x: int, y: int, name: str, english: str, color: tuple, size: int = 34) -> float:
+    end = put(draw, x, y, name + " / ", sans(size, "bold"), color)
+    return put(draw, int(end), y, english, sans(size, "italic"), color)
+
+
 def draw_id(index: int) -> tuple[Image.Image, dict[str, str], list[str]]:
-    w, h = 1200, 760
-    image = Image.new("RGB", (w, h), (250, 249, 246))
+    image = card_background(5200 + index, ((176, 222, 216), (244, 232, 176), (5, 4, 5)))
     d = ImageDraw.Draw(image)
+    navy, black = (40, 62, 120), (32, 32, 36)
     name, place = PEOPLE[index], PLACES[index]
     number = f"000{124500000 + index:08d}"
     birth = f"200{index + 1}-{index % 9 + 1:02d}-{index % 20 + 1:02d}"
     expiry = f"203{index + 1}-{index % 9 + 1:02d}-{index % 20 + 1:02d}"
     sex = "Nam" if index % 2 else "Nữ"
-    origin, residence = f"Xã Bình An, tỉnh {place}", f"Phường Minh Tâm, tỉnh {place}"
-    fields = {"number": number, "full_name": name, "date_of_birth": birth, "sex": sex,
+    origin, village, residence = f"Xã Bình An, {place}", f"Thôn {['Đông', 'Đoài', 'Trung', 'Thượng', 'Hạ', 'Nội'][index]}", f"Minh Tâm, {place}"
+    fields = {"number": number, "full_name": name.upper(), "date_of_birth": birth, "sex": sex,
               "nationality": "Việt Nam", "place_of_origin": origin,
-              "place_of_residence": residence, "valid_until": expiry}
-    centered(d, "CĂN CƯỚC CÔNG DÂN", 42, 600, 30, "bold")
-    centered(d, "CITIZEN IDENTITY CARD", 82, 600, 19)
-    d.rounded_rectangle((62, 165, 265, 440), radius=1, outline=(145, 145, 142), width=2, fill=(226, 226, 222))
-    d.text((115, 290), "ẢNH", font=font(24), fill=(125, 125, 120))
-    rows = [
-        ("Số / No.", number, 159),
-        ("Họ và tên / Full name", name, 224),
-        ("Ngày sinh / Date of birth", f"{birth[8:10]}/{birth[5:7]}/{birth[:4]}", 294),
-    ]
-    for label, value, y in rows:
-        d.text((310, y), label, font=font(19, "italic"), fill=(70, 69, 66))
-        d.text((310, y + 26), value, font=font(25, "bold" if label.startswith("Họ") else "regular"), fill=(25, 25, 24))
-    d.text((310, 382), f"Giới tính / Sex: {sex}     Quốc tịch / Nationality: Việt Nam", font=font(21), fill=(25, 25, 24))
-    d.text((310, 448), "Quê quán / Place of origin", font=font(19, "italic"), fill=(70, 69, 66))
-    wrapped(d, origin, (310, 475), 770, 22, "bold", 5)
-    d.text((310, 550), "Nơi thường trú / Place of residence", font=font(19, "italic"), fill=(70, 69, 66))
-    wrapped(d, residence, (310, 577), 770, 22, "bold", 5)
-    d.text((310, 657), f"Có giá trị đến / Date of expiry: {expiry[8:10]}/{expiry[5:7]}/{expiry[:4]}", font=font(20), fill=(25, 25, 24))
-    lines = ["CĂN CƯỚC CÔNG DÂN", f"Số / No.: {number}", f"Họ và tên / Full name: {name}",
-             f"Ngày sinh / Date of birth: {birth[8:10]}/{birth[5:7]}/{birth[:4]}",
-             f"Giới tính / Sex: {sex}     Quốc tịch / Nationality: Việt Nam",
-             f"Quê quán / Place of origin: {origin}", f"Nơi thường trú / Place of residence: {residence}",
-             f"Có giá trị đến / Date of expiry: {expiry[8:10]}/{expiry[5:7]}/{expiry[:4]}"]
+              "place_of_residence": f"{village} {residence}", "valid_until": expiry}
+    birth_text, expiry_text = ("/".join(reversed(value.split("-"))) for value in (birth, expiry))
+    put(d, 865, 78, "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", sans(38, "bold"), navy, "mm")
+    put(d, 863, 124, "Độc lập - Tự do - Hạnh phúc", sans(32, "bold"), navy, "mm")
+    put(d, 863, 168, "SOCIALIST REPUBLIC OF VIET NAM", sans(31, "bold"), navy, "mm")
+    put(d, 861, 203, "Independence - Freedom - Happiness", sans(30, "italic"), navy, "mm")
+    put(d, 861, 281, "CĂN CƯỚC CÔNG DÂN", sans(70, "bold"), (205, 50, 60), "mm")
+    put(d, 473, 369, "Citizen Identity Card", sans(35, "bold"), navy)
+    d.rectangle((60, 350, 430, 880), fill=(222, 224, 226), outline=(150, 155, 158), width=3)
+    put(d, 245, 615, "ẢNH", sans(44), (130, 132, 134), "mm")
+    d.rectangle((1310, 70, 1520, 280), outline=(90, 95, 100), width=3)
+    put(d, 1415, 175, "QR", sans(44), (120, 124, 128), "mm")
+    label(d, 473, 459, "Số", "No.:", navy)
+    put(d, 662, 461, number, sans(72, "bold"), black)
+    label(d, 473, 531, "Họ và tên", "Full name:", navy)
+    put(d, 480, 590, name.upper(), sans(52), black)
+    label(d, 473, 651, "Ngày sinh", "Date of birth:", navy)
+    put(d, 945, 660, birth_text, sans(44), black)
+    label(d, 473, 717, "Giới tính", "Sex:", navy)
+    put(d, 770, 713, sex, sans(44), black)
+    label(d, 900, 721, "Quốc tịch", "Nationality:", navy)
+    put(d, 1330, 717, "Việt Nam", sans(44), black)
+    label(d, 473, 790, "Quê quán", "Place of origin:", navy)
+    put(d, 480, 839, origin, sans(44), black)
+    label(d, 473, 893, "Nơi thường trú", "Place of residence:", navy)
+    put(d, 1110, 901, village, sans(44), black)
+    put(d, 480, 962, residence, sans(44), black)
+    put(d, 38, 917, "Có giá trị đến:", sans(30, "bold"), navy)
+    put(d, 38, 953, "Date of expiry", sans(28, "italic"), navy)
+    put(d, 252, 936, expiry_text, sans(35), black)
+    lines = ["CĂN CƯỚC CÔNG DÂN", f"Số / No.: {number}", f"Họ và tên / Full name: {name.upper()}",
+             f"Ngày sinh / Date of birth: {birth_text}", f"Giới tính / Sex: {sex} Quốc tịch / Nationality: Việt Nam",
+             f"Quê quán / Place of origin: {origin}", f"Nơi thường trú / Place of residence: {village}", residence,
+             f"Có giá trị đến: {expiry_text}"]
     return image, fields, lines
 
 
@@ -252,6 +292,47 @@ def draw_birth(index: int) -> tuple[Image.Image, dict[str, str], list[str]]:
     return image, fields, lines
 
 
+def draw_license(index: int) -> tuple[Image.Image, dict[str, str], list[str]]:
+    image = card_background(7400 + index, ((240, 226, 158), (248, 240, 200), (4, 4, 6)))
+    d = ImageDraw.Draw(image)
+    name, place = PEOPLE[index], PLACES[index]
+    number = f"000{248000100 + index * 37:09d}"
+    birth, issued = f"200{index + 1}-0{index + 2}-1{index}", f"202{index % 4 + 1}-0{index + 3}-0{index + 1}"
+    kind = ["A1", "B2", "A1", "C", "B1", "A2"][index]
+    expiry = "Không thời hạn" if kind.startswith("A") else f"203{index % 4 + 1}-0{index + 3}-0{index + 1}"
+    address = f"P. Minh Tâm, TP. {place}"
+    fields = {"number": number, "full_name": name.upper(), "date_of_birth": birth, "nationality": "VIỆT NAM",
+              "place_of_residence": address, "license_class": kind, "issue_date": issued, "valid_until": expiry}
+
+    def day(value: str) -> str:
+        return "/".join(reversed(value.split("-"))) if value[0].isdigit() else value
+
+    ink, red = (62, 52, 44), (196, 48, 44)
+    put(d, 1012, 59, "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", font(48), ink, "mm")
+    put(d, 1010, 121, "Độc lập - Tự do - Hạnh phúc", font(50, "bold"), ink, "mm")
+    put(d, 1010, 195, "GIẤY PHÉP LÁI XE/DRIVER'S LICENSE", font(56, "bold"), red, "mm")
+    put(d, 1106, 283, f"Số/No: {number}", font(54, "bold"), red, "mm")
+    d.rectangle((30, 250, 490, 805), fill=(208, 216, 226), outline=(150, 155, 158), width=3)
+    put(d, 260, 530, "ẢNH", font(48), (120, 126, 132), "mm")
+    lines = ["GIẤY PHÉP LÁI XE/DRIVER'S LICENSE", f"Số/No: {number}"]
+    for title, value, y in (("Họ tên/Full name:", name.upper(), 360), ("Ngày sinh/Date of Birth:", day(birth), 433),
+                            ("Quốc tịch/Nationality:", "VIỆT NAM", 503)):
+        put(d, 503, y, title, font(43), ink)
+        put(d, 1235, y - 2, value, font(46, "bold"), ink, "mm")
+        lines.append(f"{title} {value}")
+    put(d, 503, 580, "Nơi cư trú/Address:", font(43), ink)
+    put(d, 1040, 627, address, font(45), ink, "mm")
+    year, month, date = issued.split("-")
+    issue_line = f"{place}, ngày/date {date} tháng/month {month} năm/year {year}"
+    put(d, 1135, 713, issue_line, font(41, "italic"), ink, "mm")
+    put(d, 1200, 762, "NGƯỜI KÝ", font(42, "bold"), ink, "mm")
+    put(d, 1200, 950, PEOPLE[(index + 1) % 6].upper(), font(46, "bold"), ink, "mm")
+    put(d, 50, 855, f"Hạng/Class: {kind}", font(45), ink)
+    put(d, 48, 945, f"Có giá trị đến/Expires: {day(expiry)}", font(45), ink)
+    lines += [f"Nơi cư trú/Address: {address}", issue_line, f"Hạng/Class: {kind}", f"Có giá trị đến/Expires: {day(expiry)}"]
+    return image, fields, lines
+
+
 def scan(image: Image.Image, seed: int, clean: bool) -> Image.Image:
     d = ImageDraw.Draw(image, "RGBA")
     overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
@@ -276,22 +357,59 @@ def scan(image: Image.Image, seed: int, clean: bool) -> Image.Image:
     return Image.open(buffer).convert("RGB")
 
 
+def photo(card: Image.Image, seed: int) -> Image.Image:
+    """Đặt thẻ lên mặt bàn rồi chụp: nghiêng, lệch góc, lóa, hơi mờ và nén JPEG."""
+    rng = np.random.default_rng(seed)
+    overlay = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    ImageDraw.Draw(overlay).text((1290, 545), "MẪU", font=font(120, "bold"), fill=(190, 35, 38, 150), anchor="mm")
+    card = Image.alpha_composite(card.convert("RGBA"), overlay).convert("RGB")
+    source = np.asarray(card)[:, :, ::-1]
+    height, width = source.shape[:2]
+    mask = Image.new("L", card.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, width - 1, height - 1), 45, fill=255)
+    size = (1800, 1500)
+    grain = cv2.GaussianBlur(rng.normal(0, 1, (size[1], size[0])).astype(np.float32), (0, 0), sigmaX=40, sigmaY=1.2)
+    tone = np.array([[70, 96, 134], [58, 58, 62], [150, 160, 168]][seed % 3], dtype=np.float32)
+    scene = tone + (grain / grain.std() * 9)[:, :, None]
+    scale, angle = rng.uniform(0.68, 0.95), np.radians(rng.uniform(-14, 14))
+    corners = np.float32([[-width, -height], [width, -height], [width, height], [-width, height]]) / 2 * scale
+    turn = np.float32([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+    corners = corners @ turn.T + np.float32([900, 750]) + rng.uniform(-22, 22, (4, 2)).astype(np.float32)
+    matrix = cv2.getPerspectiveTransform(np.float32([[0, 0], [width, 0], [width, height], [0, height]]), corners)
+    warped = cv2.warpPerspective(source, matrix, size, flags=cv2.INTER_AREA)
+    alpha = cv2.warpPerspective(np.asarray(mask), matrix, size)[:, :, None] / 255
+    shadow = cv2.GaussianBlur(np.roll(alpha[:, :, 0], (10, 8), (0, 1)), (0, 0), 14)[:, :, None]
+    scene = scene * (1 - 0.45 * shadow) * (1 - alpha) + warped * alpha
+    x, y = np.meshgrid(np.linspace(0, 1, size[0]), np.linspace(0, 1, size[1]))
+    glare = np.exp(-((x - rng.uniform(0.7, 0.95)) ** 2 + (y - rng.uniform(0.2, 0.8)) ** 2) / 0.012)
+    light = 0.86 + 0.22 * (x * rng.uniform(-1, 1) + y * rng.uniform(-1, 1))
+    scene = scene * light[:, :, None] + 95 * glare[:, :, None] + rng.normal(0, 3.5, scene.shape)
+    scene = cv2.GaussianBlur(np.clip(scene, 0, 255).astype(np.uint8), (0, 0), rng.uniform(0.5, 1.0))
+    data = cv2.imencode(".jpg", scene, [cv2.IMWRITE_JPEG_QUALITY, int(rng.integers(72, 90))])[1]
+    return Image.fromarray(cv2.imdecode(data, cv2.IMREAD_COLOR)[:, :, ::-1])
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for old in (*OUT.glob("*.png"), OUT / "ground_truth.json"):
         if old.exists():
             old.unlink()
     documents = []
+    seeds = {"citizen_id": 5200, "birth_certificate": 6300, "driver_license": 7400}
     for index in range(6):
         image, fields, lines = draw_administrative(index)
         filename = f"administrative_{index + 1:02d}.png"
         scan(image, 4100 + index, index == 0).save(OUT / filename)
         documents.append({"file": filename, "type": "administrative", "fields": fields, "line_texts": lines})
-    for kind, renderer in (("citizen_id", draw_id), ("birth_certificate", draw_birth)):
+    for kind, renderer in (("citizen_id", draw_id), ("birth_certificate", draw_birth), ("driver_license", draw_license)):
         for index in range(6):
             image, fields, lines = renderer(index)
             filename = f"{kind}_{index + 1:02d}.png"
-            scan(image, 5200 + index if kind == "citizen_id" else 6300 + index, index == 0).save(OUT / filename)
+            if kind == "birth_certificate":
+                image = scan(image, seeds[kind] + index, index == 0)
+            else:
+                image = photo(image, seeds[kind] + index)
+            image.save(OUT / filename)
             documents.append({"file": filename, "type": kind, "fields": fields, "line_texts": lines})
     (OUT / "ground_truth.json").write_text(json.dumps(documents, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

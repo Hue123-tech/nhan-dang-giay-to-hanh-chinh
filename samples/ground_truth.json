@@ -151,23 +151,24 @@
     "type": "citizen_id",
     "fields": {
       "number": "000124500000",
-      "full_name": "Nguyễn Mai Anh",
+      "full_name": "NGUYỄN MAI ANH",
       "date_of_birth": "2001-01-01",
       "sex": "Nữ",
       "nationality": "Việt Nam",
-      "place_of_origin": "Xã Bình An, tỉnh An Bình",
-      "place_of_residence": "Phường Minh Tâm, tỉnh An Bình",
+      "place_of_origin": "Xã Bình An, An Bình",
+      "place_of_residence": "Thôn Đông Minh Tâm, An Bình",
       "valid_until": "2031-01-01"
     },
     "line_texts": [
       "CĂN CƯỚC CÔNG DÂN",
       "Số / No.: 000124500000",
-      "Họ và tên / Full name: Nguyễn Mai Anh",
+      "Họ và tên / Full name: NGUYỄN MAI ANH",
       "Ngày sinh / Date of birth: 01/01/2001",
-      "Giới tính / Sex: Nữ     Quốc tịch / Nationality: Việt Nam",
-      "Quê quán / Place of origin: Xã Bình An, tỉnh An Bình",
-      "Nơi thường trú / Place of residence: Phường Minh Tâm, tỉnh An Bình",
-      "Có giá trị đến / Date of expiry: 01/01/2031"
+      "Giới tính / Sex: Nữ Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Xã Bình An, An Bình",
+      "Nơi thường trú / Place of residence: Thôn Đông",
+      "Minh Tâm, An Bình",
+      "Có giá trị đến: 01/01/2031"
     ]
   },
   {
@@ -175,23 +176,24 @@
     "type": "citizen_id",
     "fields": {
       "number": "000124500001",
-      "full_name": "Trần Quốc Bảo",
+      "full_name": "TRẦN QUỐC BẢO",
       "date_of_birth": "2002-02-02",
       "sex": "Nam",
       "nationality": "Việt Nam",
-      "place_of_origin": "Xã Bình An, tỉnh Minh Hải",
-      "place_of_residence": "Phường Minh Tâm, tỉnh Minh Hải",
+      "place_of_origin": "Xã Bình An, Minh Hải",
+      "place_of_residence": "Thôn Đoài Minh Tâm, Minh Hải",
       "valid_until": "2032-02-02"
     },
     "line_texts": [
       "CĂN CƯỚC CÔNG DÂN",
       "Số / No.: 000124500001",
-      "Họ và tên / Full name: Trần Quốc Bảo",
+      "Họ và tên / Full name: TRẦN QUỐC BẢO",
       "Ngày sinh / Date of birth: 02/02/2002",
-      "Giới tính / Sex: Nam     Quốc tịch / Nationality: Việt Nam",
-      "Quê quán / Place of origin: Xã Bình An, tỉnh Minh Hải",
-      "Nơi thường trú / Place of residence: Phường Minh Tâm, tỉnh Minh Hải",
-      "Có giá trị đến / Date of expiry: 02/02/2032"
+      "Giới tính / Sex: Nam Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Xã Bình An, Minh Hải",
+      "Nơi thường trú / Place of residence: Thôn Đoài",
+      "Minh Tâm, Minh Hải",
+      "Có giá trị đến: 02/02/2032"
     ]
   },
   {
@@ -199,23 +201,24 @@
     "type": "citizen_id",
     "fields": {
       "number": "000124500002",
-      "full_name": "Lê Minh Châu",
+      "full_name": "LÊ MINH CHÂU",
       "date_of_birth": "2003-03-03",
       "sex": "Nữ",
       "nationality": "Việt Nam",
-      "place_of_origin": "Xã Bình An, tỉnh Tân Lộc",
-      "place_of_residence": "Phường Minh Tâm, tỉnh Tân Lộc",
+      "place_of_origin": "Xã Bình An, Tân Lộc",
+      "place_of_residence": "Thôn Trung Minh Tâm, Tân Lộc",
       "valid_until": "2033-03-03"
     },
     "line_texts": [
       "CĂN CƯỚC CÔNG DÂN",
       "Số / No.: 000124500002",
-      "Họ và tên / Full name: Lê Minh Châu",
+      "Họ và tên / Full name: LÊ MINH CHÂU",
       "Ngày sinh / Date of birth: 03/03/2003",
-      "Giới tính / Sex: Nữ     Quốc tịch / Nationality: Việt Nam",
-      "Quê quán / Place of origin: Xã Bình An, tỉnh Tân Lộc",
-      "Nơi thường trú / Place of residence: Phường Minh Tâm, tỉnh Tân Lộc",
-      "Có giá trị đến / Date of expiry: 03/03/2033"
+      "Giới tính / Sex: Nữ Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Xã Bình An, Tân Lộc",
+      "Nơi thường trú / Place of residence: Thôn Trung",
+      "Minh Tâm, Tân Lộc",
+      "Có giá trị đến: 03/03/2033"
     ]
   },
   {
@@ -223,23 +226,24 @@
     "type": "citizen_id",
     "fields": {
       "number": "000124500003",
-      "full_name": "Phạm Gia Huy",
+      "full_name": "PHẠM GIA HUY",
       "date_of_birth": "2004-04-04",
       "sex": "Nam",
       "nationality": "Việt Nam",
-      "place_of_origin": "Xã Bình An, tỉnh Hòa Phúc",
-      "place_of_residence": "Phường Minh Tâm, tỉnh Hòa Phúc",
+      "place_of_origin": "Xã Bình An, Hòa Phúc",
+      "place_of_residence": "Thôn Thượng Minh Tâm, Hòa Phúc",
       "valid_until": "2034-04-04"
     },
     "line_texts": [
       "CĂN CƯỚC CÔNG DÂN",
       "Số / No.: 000124500003",
-      "Họ và tên / Full name: Phạm Gia Huy",
+      "Họ và tên / Full name: PHẠM GIA HUY",
       "Ngày sinh / Date of birth: 04/04/2004",
-      "Giới tính / Sex: Nam     Quốc tịch / Nationality: Việt Nam",
-      "Quê quán / Place of origin: Xã Bình An, tỉnh Hòa Phúc",
-      "Nơi thường trú / Place of residence: Phường Minh Tâm, tỉnh Hòa Phúc",
-      "Có giá trị đến / Date of expiry: 04/04/2034"
+      "Giới tính / Sex: Nam Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Xã Bình An, Hòa Phúc",
+      "Nơi thường trú / Place of residence: Thôn Thượng",
+      "Minh Tâm, Hòa Phúc",
+      "Có giá trị đến: 04/04/2034"
     ]
   },
   {
@@ -247,23 +251,24 @@
     "type": "citizen_id",
     "fields": {
       "number": "000124500004",
-      "full_name": "Đỗ Thảo Linh",
+      "full_name": "ĐỖ THẢO LINH",
       "date_of_birth": "2005-05-05",
       "sex": "Nữ",
       "nationality": "Việt Nam",
-      "place_of_origin": "Xã Bình An, tỉnh Bình Minh",
-      "place_of_residence": "Phường Minh Tâm, tỉnh Bình Minh",
+      "place_of_origin": "Xã Bình An, Bình Minh",
+      "place_of_residence": "Thôn Hạ Minh Tâm, Bình Minh",
       "valid_until": "2035-05-05"
     },
     "line_texts": [
       "CĂN CƯỚC CÔNG DÂN",
       "Số / No.: 000124500004",
-      "Họ và tên / Full name: Đỗ Thảo Linh",
+      "Họ và tên / Full name: ĐỖ THẢO LINH",
       "Ngày sinh / Date of birth: 05/05/2005",
-      "Giới tính / Sex: Nữ     Quốc tịch / Nationality: Việt Nam",
-      "Quê quán / Place of origin: Xã Bình An, tỉnh Bình Minh",
-      "Nơi thường trú / Place of residence: Phường Minh Tâm, tỉnh Bình Minh",
-      "Có giá trị đến / Date of expiry: 05/05/2035"
+      "Giới tính / Sex: Nữ Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Xã Bình An, Bình Minh",
+      "Nơi thường trú / Place of residence: Thôn Hạ",
+      "Minh Tâm, Bình Minh",
+      "Có giá trị đến: 05/05/2035"
     ]
   },
   {
@@ -271,23 +276,24 @@
     "type": "citizen_id",
     "fields": {
       "number": "000124500005",
-      "full_name": "Vũ Đức Thành",
+      "full_name": "VŨ ĐỨC THÀNH",
       "date_of_birth": "2006-06-06",
       "sex": "Nam",
       "nationality": "Việt Nam",
-      "place_of_origin": "Xã Bình An, tỉnh Đông Phú",
-      "place_of_residence": "Phường Minh Tâm, tỉnh Đông Phú",
+      "place_of_origin": "Xã Bình An, Đông Phú",
+      "place_of_residence": "Thôn Nội Minh Tâm, Đông Phú",
       "valid_until": "2036-06-06"
     },
     "line_texts": [
       "CĂN CƯỚC CÔNG DÂN",
       "Số / No.: 000124500005",
-      "Họ và tên / Full name: Vũ Đức Thành",
+      "Họ và tên / Full name: VŨ ĐỨC THÀNH",
       "Ngày sinh / Date of birth: 06/06/2006",
-      "Giới tính / Sex: Nam     Quốc tịch / Nationality: Việt Nam",
-      "Quê quán / Place of origin: Xã Bình An, tỉnh Đông Phú",
-      "Nơi thường trú / Place of residence: Phường Minh Tâm, tỉnh Đông Phú",
-      "Có giá trị đến / Date of expiry: 06/06/2036"
+      "Giới tính / Sex: Nam Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Xã Bình An, Đông Phú",
+      "Nơi thường trú / Place of residence: Thôn Nội",
+      "Minh Tâm, Đông Phú",
+      "Có giá trị đến: 06/06/2036"
     ]
   },
   {
@@ -462,6 +468,156 @@
       "Họ tên mẹ: Lê Thị Hạnh",
       "Họ tên cha: Nguyễn Văn Phúc",
       "Ngày đăng ký: 13/06/2025"
+    ]
+  },
+  {
+    "file": "driver_license_01.png",
+    "type": "driver_license",
+    "fields": {
+      "number": "000248000100",
+      "full_name": "NGUYỄN MAI ANH",
+      "date_of_birth": "2001-02-10",
+      "nationality": "VIỆT NAM",
+      "place_of_residence": "P. Minh Tâm, TP. An Bình",
+      "license_class": "A1",
+      "issue_date": "2021-03-01",
+      "valid_until": "Không thời hạn"
+    },
+    "line_texts": [
+      "GIẤY PHÉP LÁI XE/DRIVER'S LICENSE",
+      "Số/No: 000248000100",
+      "Họ tên/Full name: NGUYỄN MAI ANH",
+      "Ngày sinh/Date of Birth: 10/02/2001",
+      "Quốc tịch/Nationality: VIỆT NAM",
+      "Nơi cư trú/Address: P. Minh Tâm, TP. An Bình",
+      "An Bình, ngày/date 01 tháng/month 03 năm/year 2021",
+      "Hạng/Class: A1",
+      "Có giá trị đến/Expires: Không thời hạn"
+    ]
+  },
+  {
+    "file": "driver_license_02.png",
+    "type": "driver_license",
+    "fields": {
+      "number": "000248000137",
+      "full_name": "TRẦN QUỐC BẢO",
+      "date_of_birth": "2002-03-11",
+      "nationality": "VIỆT NAM",
+      "place_of_residence": "P. Minh Tâm, TP. Minh Hải",
+      "license_class": "B2",
+      "issue_date": "2022-04-02",
+      "valid_until": "2032-04-02"
+    },
+    "line_texts": [
+      "GIẤY PHÉP LÁI XE/DRIVER'S LICENSE",
+      "Số/No: 000248000137",
+      "Họ tên/Full name: TRẦN QUỐC BẢO",
+      "Ngày sinh/Date of Birth: 11/03/2002",
+      "Quốc tịch/Nationality: VIỆT NAM",
+      "Nơi cư trú/Address: P. Minh Tâm, TP. Minh Hải",
+      "Minh Hải, ngày/date 02 tháng/month 04 năm/year 2022",
+      "Hạng/Class: B2",
+      "Có giá trị đến/Expires: 02/04/2032"
+    ]
+  },
+  {
+    "file": "driver_license_03.png",
+    "type": "driver_license",
+    "fields": {
+      "number": "000248000174",
+      "full_name": "LÊ MINH CHÂU",
+      "date_of_birth": "2003-04-12",
+      "nationality": "VIỆT NAM",
+      "place_of_residence": "P. Minh Tâm, TP. Tân Lộc",
+      "license_class": "A1",
+      "issue_date": "2023-05-03",
+      "valid_until": "Không thời hạn"
+    },
+    "line_texts": [
+      "GIẤY PHÉP LÁI XE/DRIVER'S LICENSE",
+      "Số/No: 000248000174",
+      "Họ tên/Full name: LÊ MINH CHÂU",
+      "Ngày sinh/Date of Birth: 12/04/2003",
+      "Quốc tịch/Nationality: VIỆT NAM",
+      "Nơi cư trú/Address: P. Minh Tâm, TP. Tân Lộc",
+      "Tân Lộc, ngày/date 03 tháng/month 05 năm/year 2023",
+      "Hạng/Class: A1",
+      "Có giá trị đến/Expires: Không thời hạn"
+    ]
+  },
+  {
+    "file": "driver_license_04.png",
+    "type": "driver_license",
+    "fields": {
+      "number": "000248000211",
+      "full_name": "PHẠM GIA HUY",
+      "date_of_birth": "2004-05-13",
+      "nationality": "VIỆT NAM",
+      "place_of_residence": "P. Minh Tâm, TP. Hòa Phúc",
+      "license_class": "C",
+      "issue_date": "2024-06-04",
+      "valid_until": "2034-06-04"
+    },
+    "line_texts": [
+      "GIẤY PHÉP LÁI XE/DRIVER'S LICENSE",
+      "Số/No: 000248000211",
+      "Họ tên/Full name: PHẠM GIA HUY",
+      "Ngày sinh/Date of Birth: 13/05/2004",
+      "Quốc tịch/Nationality: VIỆT NAM",
+      "Nơi cư trú/Address: P. Minh Tâm, TP. Hòa Phúc",
+      "Hòa Phúc, ngày/date 04 tháng/month 06 năm/year 2024",
+      "Hạng/Class: C",
+      "Có giá trị đến/Expires: 04/06/2034"
+    ]
+  },
+  {
+    "file": "driver_license_05.png",
+    "type": "driver_license",
+    "fields": {
+      "number": "000248000248",
+      "full_name": "ĐỖ THẢO LINH",
+      "date_of_birth": "2005-06-14",
+      "nationality": "VIỆT NAM",
+      "place_of_residence": "P. Minh Tâm, TP. Bình Minh",
+      "license_class": "B1",
+      "issue_date": "2021-07-05",
+      "valid_until": "2031-07-05"
+    },
+    "line_texts": [
+      "GIẤY PHÉP LÁI XE/DRIVER'S LICENSE",
+      "Số/No: 000248000248",
+      "Họ tên/Full name: ĐỖ THẢO LINH",
+      "Ngày sinh/Date of Birth: 14/06/2005",
+      "Quốc tịch/Nationality: VIỆT NAM",
+      "Nơi cư trú/Address: P. Minh Tâm, TP. Bình Minh",
+      "Bình Minh, ngày/date 05 tháng/month 07 năm/year 2021",
+      "Hạng/Class: B1",
+      "Có giá trị đến/Expires: 05/07/2031"
+    ]
+  },
+  {
+    "file": "driver_license_06.png",
+    "type": "driver_license",
+    "fields": {
+      "number": "000248000285",
+      "full_name": "VŨ ĐỨC THÀNH",
+      "date_of_birth": "2006-07-15",
+      "nationality": "VIỆT NAM",
+      "place_of_residence": "P. Minh Tâm, TP. Đông Phú",
+      "license_class": "A2",
+      "issue_date": "2022-08-06",
+      "valid_until": "Không thời hạn"
+    },
+    "line_texts": [
+      "GIẤY PHÉP LÁI XE/DRIVER'S LICENSE",
+      "Số/No: 000248000285",
+      "Họ tên/Full name: VŨ ĐỨC THÀNH",
+      "Ngày sinh/Date of Birth: 15/07/2006",
+      "Quốc tịch/Nationality: VIỆT NAM",
+      "Nơi cư trú/Address: P. Minh Tâm, TP. Đông Phú",
+      "Đông Phú, ngày/date 06 tháng/month 08 năm/year 2022",
+      "Hạng/Class: A2",
+      "Có giá trị đến/Expires: Không thời hạn"
     ]
   }
 ]
