@@ -1,0 +1,760 @@
+{
+  "n": 18,
+  "document_type_accuracy": 1.0,
+  "cer_on_field_values": 0.008429458740017746,
+  "wer_on_field_values": 0.01293103448275862,
+  "seconds_per_document": 14.055047294448336,
+  "document_type_metrics": {
+    "administrative": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "birth_certificate": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "citizen_id": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "field_metrics": {
+    "document_type": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "issue_date": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "issuing_body": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1": 0.8333333333333334
+    },
+    "number_symbol": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1": 0.8333333333333334
+    },
+    "place": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "recipients": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1": 0.8333333333333334
+    },
+    "signer": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "signer_title": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "summary": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "date_of_birth": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "full_name": {
+      "tp": 11,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.9166666666666666,
+      "recall": 0.9166666666666666,
+      "f1": 0.9166666666666666
+    },
+    "nationality": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "number": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "f1": 0.9565217391304348
+    },
+    "place_of_origin": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666
+    },
+    "place_of_residence": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "sex": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "valid_until": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ethnicity": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "father_full_name": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "mother_full_name": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "place_of_birth": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "registration_date": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "wrong_fields": [
+    {
+      "file": "administrative_01.png",
+      "field": "issuing_body",
+      "expected": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH AN BÌNH",
+      "got": "SỞ GIÁO DỤC VÀ DÀO TẠO TỈNH AN BÌNH"
+    },
+    {
+      "file": "administrative_03.png",
+      "field": "number_symbol",
+      "expected": "127/SGDĐT-GDTrH",
+      "got": "127/SGDĐT-GDTih"
+    },
+    {
+      "file": "administrative_03.png",
+      "field": "recipients",
+      "expected": "Như trên; Lưu: VT, VP",
+      "got": "như trên; Lưu: VT, VP"
+    },
+    {
+      "file": "citizen_id_01.png",
+      "field": "place_of_origin",
+      "expected": "Xã Bình An, tỉnh An Bình",
+      "got": "ofongm Xã Bình An, tỉnh An Bình"
+    },
+    {
+      "file": "citizen_id_02.png",
+      "field": "place_of_origin",
+      "expected": "Xã Bình An, tỉnh Minh Hải",
+      "got": "ofongm Xã Bình An, tỉnh Minh Hải"
+    },
+    {
+      "file": "citizen_id_06.png",
+      "field": "full_name",
+      "expected": "Vũ Đức Thành",
+      "got": "Vũ Dức Thành"
+    },
+    {
+      "file": "birth_certificate_01.png",
+      "field": "number",
+      "expected": "KS-241/2020",
+      "got": null
+    }
+  ],
+  "documents": [
+    {
+      "file": "administrative_01.png",
+      "expected_type": "administrative",
+      "got_type": "administrative",
+      "seconds": 26.196132299955934,
+      "fields": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH AN BÌNH",
+        "number_symbol": "125/SGDĐT-VP",
+        "place": "An Bình",
+        "issue_date": "2024-03-05",
+        "document_type": "công văn",
+        "summary": "phối hợp rà soát hồ sơ học sinh",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Nguyễn Mai Anh",
+        "signer_title": "GIÁM ĐỐC"
+      },
+      "predicted": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ DÀO TẠO TỈNH AN BÌNH",
+        "number_symbol": "125/SGDĐT-VP",
+        "place": "An Bình",
+        "issue_date": "2024-03-05",
+        "document_type": "công văn",
+        "summary": "phối hợp rà soát hồ sơ học sinh",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Nguyễn Mai Anh",
+        "signer_title": "GIÁM ĐỐC"
+      }
+    },
+    {
+      "file": "administrative_02.png",
+      "expected_type": "administrative",
+      "got_type": "administrative",
+      "seconds": 18.0937394000357,
+      "fields": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH MINH HẢI",
+        "number_symbol": "126/SGDĐT-TCCB",
+        "place": "Minh Hải",
+        "issue_date": "2024-04-06",
+        "document_type": "công văn",
+        "summary": "tổ chức tập huấn nghiệp vụ văn thư",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Trần Quốc Bảo",
+        "signer_title": "KT. GIÁM ĐỐC PHÓ GIÁM ĐỐC"
+      },
+      "predicted": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH MINH HẢI",
+        "number_symbol": "126/SGDĐT-TCCB",
+        "place": "Minh Hải",
+        "issue_date": "2024-04-06",
+        "document_type": "công văn",
+        "summary": "tổ chức tập huấn nghiệp vụ văn thư",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Trần Quốc Bảo",
+        "signer_title": "KT. GIÁM ĐỐC PHÓ GIÁM ĐỐC"
+      }
+    },
+    {
+      "file": "administrative_03.png",
+      "expected_type": "administrative",
+      "got_type": "administrative",
+      "seconds": 18.743678199942224,
+      "fields": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH TÂN LỘC",
+        "number_symbol": "127/SGDĐT-GDTrH",
+        "place": "Tân Lộc",
+        "issue_date": "2024-05-07",
+        "document_type": "công văn",
+        "summary": "cung cấp số liệu phổ cập giáo dục",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Lê Minh Châu",
+        "signer_title": "GIÁM ĐỐC"
+      },
+      "predicted": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH TÂN LỘC",
+        "number_symbol": "127/SGDĐT-GDTih",
+        "place": "Tân Lộc",
+        "issue_date": "2024-05-07",
+        "document_type": "công văn",
+        "summary": "cung cấp số liệu phổ cập giáo dục",
+        "recipients": "như trên; Lưu: VT, VP",
+        "signer": "Lê Minh Châu",
+        "signer_title": "GIÁM ĐỐC"
+      }
+    },
+    {
+      "file": "administrative_04.png",
+      "expected_type": "administrative",
+      "got_type": "administrative",
+      "seconds": 23.87839740002528,
+      "fields": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH HÒA PHÚC",
+        "number_symbol": "128/SGDĐT-VP",
+        "place": "Hòa Phúc",
+        "issue_date": "2024-06-08",
+        "document_type": "quyết định",
+        "summary": "Về việc thành lập Hội đồng kiểm kê thiết bị trường học",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Phạm Gia Huy",
+        "signer_title": "KT. GIÁM ĐỐC PHÓ GIÁM ĐỐC"
+      },
+      "predicted": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH HÒA PHÚC",
+        "number_symbol": "128/SGDĐT-VP",
+        "place": "Hòa Phúc",
+        "issue_date": "2024-06-08",
+        "document_type": "quyết định",
+        "summary": "Về việc thành lập Hội đồng kiểm kê thiết bị trường học",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Phạm Gia Huy",
+        "signer_title": "KT. GIÁM ĐỐC PHÓ GIÁM ĐỐC"
+      }
+    },
+    {
+      "file": "administrative_05.png",
+      "expected_type": "administrative",
+      "got_type": "administrative",
+      "seconds": 26.812570700072683,
+      "fields": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH BÌNH MINH",
+        "number_symbol": "129/SGDĐT-TCCB",
+        "place": "Bình Minh",
+        "issue_date": "2024-07-09",
+        "document_type": "quyết định",
+        "summary": "Về việc công nhận kết quả bồi dưỡng giáo viên",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Đỗ Thảo Linh",
+        "signer_title": "GIÁM ĐỐC"
+      },
+      "predicted": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH BÌNH MINH",
+        "number_symbol": "129/SGDĐT-TCCB",
+        "place": "Bình Minh",
+        "issue_date": "2024-07-09",
+        "document_type": "quyết định",
+        "summary": "Về việc công nhận kết quả bồi dưỡng giáo viên",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Đỗ Thảo Linh",
+        "signer_title": "GIÁM ĐỐC"
+      }
+    },
+    {
+      "file": "administrative_06.png",
+      "expected_type": "administrative",
+      "got_type": "administrative",
+      "seconds": 19.778626000043005,
+      "fields": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH ĐÔNG PHÚ",
+        "number_symbol": "130/SGDĐT-GDTrH",
+        "place": "Đông Phú",
+        "issue_date": "2024-03-10",
+        "document_type": "thông báo",
+        "summary": "Về lịch tiếp nhận hồ sơ tuyển sinh năm học mới",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Vũ Đức Thành",
+        "signer_title": "KT. GIÁM ĐỐC PHÓ GIÁM ĐỐC"
+      },
+      "predicted": {
+        "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH ĐÔNG PHÚ",
+        "number_symbol": "130/SGDĐT-GDTrH",
+        "place": "Đông Phú",
+        "issue_date": "2024-03-10",
+        "document_type": "thông báo",
+        "summary": "Về lịch tiếp nhận hồ sơ tuyển sinh năm học mới",
+        "recipients": "Như trên; Lưu: VT, VP",
+        "signer": "Vũ Đức Thành",
+        "signer_title": "KT. GIÁM ĐỐC PHÓ GIÁM ĐỐC"
+      }
+    },
+    {
+      "file": "citizen_id_01.png",
+      "expected_type": "citizen_id",
+      "got_type": "citizen_id",
+      "seconds": 7.673671899945475,
+      "fields": {
+        "number": "000124500000",
+        "full_name": "Nguyễn Mai Anh",
+        "date_of_birth": "2001-01-01",
+        "sex": "Nữ",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Xã Bình An, tỉnh An Bình",
+        "place_of_residence": "Phường Minh Tâm, tỉnh An Bình",
+        "valid_until": "2031-01-01"
+      },
+      "predicted": {
+        "number": "000124500000",
+        "full_name": "Nguyễn Mai Anh",
+        "date_of_birth": "2001-01-01",
+        "sex": "Nữ",
+        "nationality": "Việt Nam",
+        "place_of_origin": "ofongm Xã Bình An, tỉnh An Bình",
+        "place_of_residence": "Phường Minh Tâm, tỉnh An Bình",
+        "valid_until": "2031-01-01"
+      }
+    },
+    {
+      "file": "citizen_id_02.png",
+      "expected_type": "citizen_id",
+      "got_type": "citizen_id",
+      "seconds": 8.637327100033872,
+      "fields": {
+        "number": "000124500001",
+        "full_name": "Trần Quốc Bảo",
+        "date_of_birth": "2002-02-02",
+        "sex": "Nam",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Xã Bình An, tỉnh Minh Hải",
+        "place_of_residence": "Phường Minh Tâm, tỉnh Minh Hải",
+        "valid_until": "2032-02-02"
+      },
+      "predicted": {
+        "number": "000124500001",
+        "full_name": "Trần Quốc Bảo",
+        "date_of_birth": "2002-02-02",
+        "sex": "Nam",
+        "nationality": "Việt Nam",
+        "place_of_origin": "ofongm Xã Bình An, tỉnh Minh Hải",
+        "place_of_residence": "Phường Minh Tâm, tỉnh Minh Hải",
+        "valid_until": "2032-02-02"
+      }
+    },
+    {
+      "file": "citizen_id_03.png",
+      "expected_type": "citizen_id",
+      "got_type": "citizen_id",
+      "seconds": 7.8180023999884725,
+      "fields": {
+        "number": "000124500002",
+        "full_name": "Lê Minh Châu",
+        "date_of_birth": "2003-03-03",
+        "sex": "Nữ",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Xã Bình An, tỉnh Tân Lộc",
+        "place_of_residence": "Phường Minh Tâm, tỉnh Tân Lộc",
+        "valid_until": "2033-03-03"
+      },
+      "predicted": {
+        "number": "000124500002",
+        "full_name": "Lê Minh Châu",
+        "date_of_birth": "2003-03-03",
+        "sex": "Nữ",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Xã Bình An, tỉnh Tân Lộc",
+        "place_of_residence": "Phường Minh Tâm, tỉnh Tân Lộc",
+        "valid_until": "2033-03-03"
+      }
+    },
+    {
+      "file": "citizen_id_04.png",
+      "expected_type": "citizen_id",
+      "got_type": "citizen_id",
+      "seconds": 7.82157280005049,
+      "fields": {
+        "number": "000124500003",
+        "full_name": "Phạm Gia Huy",
+        "date_of_birth": "2004-04-04",
+        "sex": "Nam",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Xã Bình An, tỉnh Hòa Phúc",
+        "place_of_residence": "Phường Minh Tâm, tỉnh Hòa Phúc",
+        "valid_until": "2034-04-04"
+      },
+      "predicted": {
+        "number": "000124500003",
+        "full_name": "Phạm Gia Huy",
+        "date_of_birth": "2004-04-04",
+        "sex": "Nam",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Xã Bình An, tỉnh Hòa Phúc",
+        "place_of_residence": "Phường Minh Tâm, tỉnh Hòa Phúc",
+        "valid_until": "2034-04-04"
+      }
+    },
+    {
+      "file": "citizen_id_05.png",
+      "expected_type": "citizen_id",
+      "got_type": "citizen_id",
+      "seconds": 8.189580600010231,
+      "fields": {
+        "number": "000124500004",
+        "full_name": "Đỗ Thảo Linh",
+        "date_of_birth": "2005-05-05",
+        "sex": "Nữ",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Xã Bình An, tỉnh Bình Minh",
+        "place_of_residence": "Phường Minh Tâm, tỉnh Bình Minh",
+        "valid_until": "2035-05-05"
+      },
+      "predicted": {
+        "number": "000124500004",
+        "full_name": "Đỗ Thảo Linh",
+        "date_of_birth": "2005-05-05",
+        "sex": "Nữ",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Xã Bình An, tỉnh Bình Minh",
+        "place_of_residence": "Phường Minh Tâm, tỉnh Bình Minh",
+        "valid_until": "2035-05-05"
+      }
+    },
+    {
+      "file": "citizen_id_06.png",
+      "expected_type": "citizen_id",
+      "got_type": "citizen_id",
+      "seconds": 9.569852699991316,
+      "fields": {
+        "number": "000124500005",
+        "full_name": "Vũ Đức Thành",
+        "date_of_birth": "2006-06-06",
+        "sex": "Nam",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Xã Bình An, tỉnh Đông Phú",
+        "place_of_residence": "Phường Minh Tâm, tỉnh Đông Phú",
+        "valid_until": "2036-06-06"
+      },
+      "predicted": {
+        "number": "000124500005",
+        "full_name": "Vũ Dức Thành",
+        "date_of_birth": "2006-06-06",
+        "sex": "Nam",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Xã Bình An, tỉnh Đông Phú",
+        "place_of_residence": "Phường Minh Tâm, tỉnh Đông Phú",
+        "valid_until": "2036-06-06"
+      }
+    },
+    {
+      "file": "birth_certificate_01.png",
+      "expected_type": "birth_certificate",
+      "got_type": "birth_certificate",
+      "seconds": 11.278022999991663,
+      "fields": {
+        "number": "KS-241/2020",
+        "full_name": "Nguyễn Mai Anh",
+        "date_of_birth": "2020-01-01",
+        "sex": "Nữ",
+        "place_of_birth": "Bệnh viện An Bình",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Bình",
+        "mother_full_name": "Lê Thị Hồng",
+        "registration_date": "2020-01-08"
+      },
+      "predicted": {
+        "full_name": "Nguyễn Mai Anh",
+        "date_of_birth": "2020-01-01",
+        "sex": "Nữ",
+        "place_of_birth": "Bệnh viện An Bình",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Bình",
+        "mother_full_name": "Lê Thị Hồng",
+        "registration_date": "2020-01-08"
+      }
+    },
+    {
+      "file": "birth_certificate_02.png",
+      "expected_type": "birth_certificate",
+      "got_type": "birth_certificate",
+      "seconds": 11.14685650006868,
+      "fields": {
+        "number": "KS-242/2021",
+        "full_name": "Trần Quốc Bảo",
+        "date_of_birth": "2021-02-02",
+        "sex": "Nam",
+        "place_of_birth": "Bệnh viện Minh Hải",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Hải",
+        "mother_full_name": "Lê Thị Mai",
+        "registration_date": "2021-02-09"
+      },
+      "predicted": {
+        "number": "KS-242/2021",
+        "full_name": "Trần Quốc Bảo",
+        "date_of_birth": "2021-02-02",
+        "sex": "Nam",
+        "place_of_birth": "Bệnh viện Minh Hải",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Hải",
+        "mother_full_name": "Lê Thị Mai",
+        "registration_date": "2021-02-09"
+      }
+    },
+    {
+      "file": "birth_certificate_03.png",
+      "expected_type": "birth_certificate",
+      "got_type": "birth_certificate",
+      "seconds": 12.511971700005233,
+      "fields": {
+        "number": "KS-243/2022",
+        "full_name": "Lê Minh Châu",
+        "date_of_birth": "2022-03-03",
+        "sex": "Nữ",
+        "place_of_birth": "Bệnh viện Tân Lộc",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Minh",
+        "mother_full_name": "Lê Thị Thu",
+        "registration_date": "2022-03-10"
+      },
+      "predicted": {
+        "number": "KS-243/2022",
+        "full_name": "Lê Minh Châu",
+        "date_of_birth": "2022-03-03",
+        "sex": "Nữ",
+        "place_of_birth": "Bệnh viện Tân Lộc",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Minh",
+        "mother_full_name": "Lê Thị Thu",
+        "registration_date": "2022-03-10"
+      }
+    },
+    {
+      "file": "birth_certificate_04.png",
+      "expected_type": "birth_certificate",
+      "got_type": "birth_certificate",
+      "seconds": 12.008402799954638,
+      "fields": {
+        "number": "KS-244/2023",
+        "full_name": "Phạm Gia Huy",
+        "date_of_birth": "2023-04-04",
+        "sex": "Nam",
+        "place_of_birth": "Bệnh viện Hòa Phúc",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Long",
+        "mother_full_name": "Lê Thị Ngọc",
+        "registration_date": "2023-04-11"
+      },
+      "predicted": {
+        "number": "KS-244/2023",
+        "full_name": "Phạm Gia Huy",
+        "date_of_birth": "2023-04-04",
+        "sex": "Nam",
+        "place_of_birth": "Bệnh viện Hòa Phúc",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Long",
+        "mother_full_name": "Lê Thị Ngọc",
+        "registration_date": "2023-04-11"
+      }
+    },
+    {
+      "file": "birth_certificate_05.png",
+      "expected_type": "birth_certificate",
+      "got_type": "birth_certificate",
+      "seconds": 12.28836769994814,
+      "fields": {
+        "number": "KS-245/2024",
+        "full_name": "Đỗ Thảo Linh",
+        "date_of_birth": "2024-05-05",
+        "sex": "Nữ",
+        "place_of_birth": "Bệnh viện Bình Minh",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Tuấn",
+        "mother_full_name": "Lê Thị Lan",
+        "registration_date": "2024-05-12"
+      },
+      "predicted": {
+        "number": "KS-245/2024",
+        "full_name": "Đỗ Thảo Linh",
+        "date_of_birth": "2024-05-05",
+        "sex": "Nữ",
+        "place_of_birth": "Bệnh viện Bình Minh",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Tuấn",
+        "mother_full_name": "Lê Thị Lan",
+        "registration_date": "2024-05-12"
+      }
+    },
+    {
+      "file": "birth_certificate_06.png",
+      "expected_type": "birth_certificate",
+      "got_type": "birth_certificate",
+      "seconds": 10.544078100007027,
+      "fields": {
+        "number": "KS-246/2025",
+        "full_name": "Vũ Đức Thành",
+        "date_of_birth": "2025-06-06",
+        "sex": "Nam",
+        "place_of_birth": "Bệnh viện Đông Phú",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Phúc",
+        "mother_full_name": "Lê Thị Hạnh",
+        "registration_date": "2025-06-13"
+      },
+      "predicted": {
+        "number": "KS-246/2025",
+        "full_name": "Vũ Đức Thành",
+        "date_of_birth": "2025-06-06",
+        "sex": "Nam",
+        "place_of_birth": "Bệnh viện Đông Phú",
+        "ethnicity": "Kinh",
+        "nationality": "Việt Nam",
+        "father_full_name": "Nguyễn Văn Phúc",
+        "mother_full_name": "Lê Thị Hạnh",
+        "registration_date": "2025-06-13"
+      }
+    }
+  ]
+}

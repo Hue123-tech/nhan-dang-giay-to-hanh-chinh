@@ -56,28 +56,28 @@ class LocalOcrEngine:
         if not detected:
             return []
         height, width = image.shape[:2]
-        lines = []
+        boxes = []
+        crops = []
         for item in detected:
             polygon = np.asarray(item, dtype=np.float32)
-            if polygon.ndim != 2 and isinstance(item, (list, tuple)) and item:
-                polygon = np.asarray(item[0], dtype=np.float32)
             if polygon.shape != (4, 2):
                 continue
-            x0 = max(0, int(np.floor(polygon[:, 0].min())))
-            y0 = max(0, int(np.floor(polygon[:, 1].min())))
-            x1 = min(width, int(np.ceil(polygon[:, 0].max())))
-            y1 = min(height, int(np.ceil(polygon[:, 1].max())))
+            x0, y0 = np.maximum(np.floor(polygon.min(axis=0)), 0).astype(int)
+            x1, y1 = np.minimum(np.ceil(polygon.max(axis=0)), (width, height)).astype(int)
             if x1 <= x0 or y1 <= y0:
                 continue
-            crop = image[y0:y1, x0:x1]
-            pil = Image.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB))
-            recognized = self._predictor.predict(pil, return_prob=True)
-            if isinstance(recognized, tuple):
-                text, confidence = recognized
-            else:
-                text, confidence = recognized, 0.0
-            text = str(text).strip()
-            if text:
-                lines.append(OcrLine(text=text, bbox=BBox(x0=x0, y0=y0, x1=x1, y1=y1),
-                                     confidence=float(confidence or 0.0), page=page))
+            boxes.append(BBox(x0=int(x0), y0=int(y0), x1=int(x1), y1=int(y1)))
+            # Nới vùng cắt một chút: cắt quá sát làm VietOCR đọc thừa chữ ở đầu dòng.
+            margin = max(2, round((y1 - y0) * 0.2))
+            crop = image[max(0, y0 - margin):y1 + margin, max(0, x0 - margin):x1 + margin]
+            crops.append(Image.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)))
+        if not crops:
+            return []
+        # Nhận dạng theo lô nhanh hơn từng dòng một.
+        texts, scores = self._predictor.predict_batch(crops, return_prob=True)
+        lines = [
+            OcrLine(text=text.strip(), bbox=box, confidence=float(score), page=page)
+            for text, box, score in zip(texts, boxes, scores)
+            if text.strip()
+        ]
         return sorted(lines, key=lambda line: (line.bbox.y0, line.bbox.x0))

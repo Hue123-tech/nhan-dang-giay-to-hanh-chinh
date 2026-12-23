@@ -14,7 +14,7 @@ class DocumentError(ValueError):
     """Lỗi đầu vào tài liệu không thể xử lý."""
 
 
-ERROR_MESSAGE = "Tệp không đọc được, rỗng hoặc được mã hóa. Vui lòng kiểm tra lại tài liệu."
+ERROR_MESSAGE = "Tệp không đọc được, rỗng hoặc được mã hóa. Kiểm tra lại tài liệu."
 MAX_PAGES = 10
 MAX_SIDE = 2200
 
@@ -27,26 +27,51 @@ def _resize(image: np.ndarray) -> np.ndarray:
     return image
 
 
+def _deskew_angle(gray: np.ndarray) -> float:
+    scale = min(1.0, 900 / max(gray.shape))
+    small = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) if scale < 1 else gray
+    binary = cv2.threshold(small, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)[1]
+    components = cv2.connectedComponentsWithStats(binary, 8)
+    for index, (_, _, width, height, area) in enumerate(components[2][1:], 1):
+        if width > binary.shape[1] * 0.7 or height > binary.shape[0] * 0.7 or area > binary.size * 0.03:
+            binary[components[1] == index] = 0
+    if cv2.countNonZero(binary) < 20:
+        return 0.0
+
+    def score(angle: float) -> float:
+        height, width = binary.shape
+        matrix = cv2.getRotationMatrix2D((width / 2, height / 2), angle, 1.0)
+        rotated = cv2.warpAffine(binary, matrix, (width, height), flags=cv2.INTER_NEAREST,
+                                 borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        rows = np.count_nonzero(rotated, axis=1).astype(np.float64)
+        return float(np.var(rows))
+
+    coarse = [(score(angle), angle) for angle in np.arange(-8.0, 8.01, 0.5)]
+    baseline = score(0.0)
+    best_score, best_angle = max(coarse)
+    fine = [(score(angle), angle) for angle in np.arange(best_angle - 0.5, best_angle + 0.501, 0.1)]
+    best_score, best_angle = max(fine)
+    if abs(best_angle) <= 0.3 or best_score < baseline * 1.03:
+        return 0.0
+    return float(best_angle)
+
+
 def _deskew(gray: np.ndarray) -> np.ndarray:
-    binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)[1]
-    points = cv2.findNonZero(binary)
-    if points is None or len(points) < 20:
-        return gray
-    angle = cv2.minAreaRect(points)[-1]
-    angle = angle if angle <= 45 else angle - 90
-    if abs(angle) < 0.15 or abs(angle) > 10:
-        return gray
-    height, width = gray.shape
+    angle = _deskew_angle(gray)
+    return _rotate(gray, angle) if angle else gray
+
+
+def _rotate(image: np.ndarray, angle: float) -> np.ndarray:
+    height, width = image.shape[:2]
     matrix = cv2.getRotationMatrix2D((width / 2, height / 2), angle, 1.0)
-    return cv2.warpAffine(gray, matrix, (width, height), flags=cv2.INTER_CUBIC,
-                          borderMode=cv2.BORDER_CONSTANT, borderValue=255)
+    return cv2.warpAffine(image, matrix, (width, height), flags=cv2.INTER_CUBIC,
+                          borderMode=cv2.BORDER_CONSTANT, borderValue=(255, 255, 255))
 
 
 def _normalize(image: np.ndarray) -> np.ndarray:
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    gray = _deskew(gray)
-    gray = cv2.createCLAHE(clipLimit=1.5, tileGridSize=(8, 8)).apply(gray)
-    return cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
+    angle = _deskew_angle(gray)
+    return _rotate(image, angle) if angle else image
 
 
 def _from_image(data: bytes) -> list[np.ndarray]:

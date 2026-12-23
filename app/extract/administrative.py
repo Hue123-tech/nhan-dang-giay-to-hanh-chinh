@@ -1,10 +1,13 @@
-import re
-import statistics
+"""Trích xuất văn bản hành chính theo thể thức: đầu trang hai cột, cuối trang hai cột.
 
-from app.extract.base import after_label
+Mọi khoảng cách tính theo chiều cao dòng nên không phụ thuộc độ phân giải ảnh.
+"""
+
+import re
+
+from app.extract.base import is_watermark, line_height
 from app.schemas import Field, OcrLine
 from app.text import fold_text, normalize_text, parse_date
-
 
 FIELDS = (
     ("issuing_body", "Cơ quan ban hành"),
@@ -17,227 +20,215 @@ FIELDS = (
     ("signer", "Người ký"),
     ("signer_title", "Chức vụ"),
 )
-NUMBER_PATTERN = re.compile(r"\b\d+\s*/\s*\d{4}\s*/\s*[A-ZĐ0-9][A-ZĐ0-9./-]*|\b\d+\s*/\s*[A-ZĐ0-9][A-ZĐ0-9./-]*", re.I)
-TITLE_PATTERN = re.compile(r"^(?:(?:KT\.|TM\.|TL\.|Q\.)\s*)?(?:CHỦ TỊCH|PHÓ CHỦ TỊCH|GIÁM ĐỐC|PHÓ GIÁM ĐỐC|HIỆU TRƯỞNG|TRƯỞNG PHÒNG|TRƯỞNG BAN|CHÁNH VĂN PHÒNG|TỔNG GIÁM ĐỐC)$", re.I)
+TITLES = ("quyết định", "thông báo", "tờ trình", "báo cáo", "kế hoạch", "công văn", "giấy mời", "biên bản")
+SYMBOLS = {"QĐ": "quyết định", "TB": "thông báo", "TTr": "tờ trình", "BC": "báo cáo", "KH": "kế hoạch", "GM": "giấy mời", "BB": "biên bản"}
+AGENCY_WORDS = ("uy ban", "ubnd", "hoi dong", "bo", "so", "tong cuc", "cuc", "chi cuc", "truong", "dai hoc", "hoc vien",
+                "phong", "ban", "van phong", "trung tam", "vien", "benh vien", "cong an", "cong ty", "tap doan", "tong cong ty")
+BODY_STARTS = ("kinh gui", "can cu", "xet de nghi", "theo de nghi", "dieu 1", "noi nhan")
+NUMBER = re.compile(r"\d+\s*/\s*(?:\d{4}\s*/\s*)?[A-ZĐ][\wĐđ&./-]*")
+SUMMARY_MARK = re.compile(r"^v\s*/\s*v\s*[:.]?\s*", re.I)
+
+Found = tuple[str, list[OcrLine]]
 
 
-def empty_field(name: str, label: str) -> Field:
-    return Field(name=name, label=label)
+def center(line: OcrLine) -> float:
+    return (line.bbox.x0 + line.bbox.x1) / 2
 
 
-def value_field(name: str, label: str, value: str, indexes: list[int], lines: list[OcrLine], quality: float = 1.0) -> Field:
-    confidence = min((lines[index].confidence for index in indexes), default=0.0) * quality
-    return Field(name=name, label=label, value=value, raw=value, confidence=round(confidence, 3), line_indexes=indexes)
+def gap(upper: OcrLine, lower: OcrLine) -> float:
+    return lower.bbox.y0 - upper.bbox.y1
 
 
-def line_order(index: int, lines: list[OcrLine]) -> tuple[int, float, float]:
-    line = lines[index]
-    return line.page, line.bbox.y0, line.bbox.x0
+def is_upper(text: str) -> bool:
+    letters = [char for char in text if char.isalpha()]
+    return len(letters) >= 3 and sum(char.isupper() for char in letters) / len(letters) >= 0.8
 
 
-def page_metrics(lines: list[OcrLine], page: int) -> tuple[float, float, float, float, float]:
-    page_lines = [line for line in lines if line.page == page]
-    x0 = min(line.bbox.x0 for line in page_lines)
-    x1 = max(line.bbox.x1 for line in page_lines)
-    y0 = min(line.bbox.y0 for line in page_lines)
-    y1 = max(line.bbox.y1 for line in page_lines)
-    height = statistics.median(line.bbox.y1 - line.bbox.y0 for line in page_lines)
-    return x0, x1, y0, y1, max(height, 1.0)
+def join(lines: list[OcrLine]) -> str:
+    return normalize_text(" ".join(line.text for line in lines))
 
 
-def split_header(lines: list[OcrLine]) -> tuple[list[int], list[int], list[int]]:
-    if not lines:
-        return [], [], []
-    page = min(line.page for line in lines)
-    page_indexes = [i for i, line in enumerate(lines) if line.page == page]
-    x0, x1, y0, y1, height = page_metrics(lines, page)
-    split = (x0 + x1) / 2
-    header_end = y0 + max((y1 - y0) * 0.34, height * 8)
-    header = [i for i in page_indexes if lines[i].bbox.y0 <= header_end]
-    left = [i for i in header if (lines[i].bbox.x0 + lines[i].bbox.x1) / 2 <= split]
-    right = [i for i in header if (lines[i].bbox.x0 + lines[i].bbox.x1) / 2 > split]
-    return left, right, page_indexes
+def split_header(lines: list[OcrLine], height: float) -> tuple[list[OcrLine], list[OcrLine]]:
+    """Tách đầu trang: cột trái là cơ quan và số, cột phải bắt đầu từ quốc hiệu."""
+    first_page = [line for line in lines if line.page == lines[0].page]
+    motto = next((line for line in first_page if "cong hoa xa hoi" in fold_text(line.text)), None)
+    motto = motto or next((line for line in first_page if "tu do" in fold_text(line.text)), None)
+    if motto is None:
+        middle = (min(line.bbox.x0 for line in first_page) + max(line.bbox.x1 for line in first_page)) / 2
+        top = first_page[0].bbox.y0
+    else:
+        middle = motto.bbox.x0
+        top = motto.bbox.y0
+    left = []
+    for line in first_page:
+        if line.bbox.x1 > middle + height or fold_text(line.text).startswith(BODY_STARTS):
+            continue
+        if left and gap(left[-1], line) > height * 3:
+            break
+        left.append(line)
+    right = [line for line in first_page if center(line) > middle and line.bbox.y0 <= top + height * 10]
+    return left, right
 
 
-def find_number(left: list[int], lines: list[OcrLine]) -> tuple[str, int] | None:
-    candidates = sorted(left, key=lambda i: line_order(i, lines))
-    for index in candidates:
-        text = normalize_text(lines[index].text)
-        match = NUMBER_PATTERN.search(text)
+def find_number(left: list[OcrLine]) -> Found | None:
+    for line in left:
+        match = NUMBER.search(normalize_text(line.text))
         if match:
-            return normalize_text(match.group()), index
-    for index in range(len(lines)):
-        match = NUMBER_PATTERN.search(normalize_text(lines[index].text))
-        if candidates and match and lines[index].page == lines[candidates[0]].page:
-            return normalize_text(match.group()), index
+            return re.sub(r"\s", "", match.group()).rstrip(".-/"), [line]
     return None
 
 
-def find_issuing_body(left: list[int], number: tuple[str, int] | None, lines: list[OcrLine]) -> tuple[str, int] | None:
-    if not number:
+def find_issuing_body(left: list[OcrLine], number: Found | None) -> Found | None:
+    """Tên cơ quan cuối cùng phía trên số. Dòng không mở đầu bằng từ chỉ cơ quan là phần xuống dòng."""
+    if number is None:
         return None
-    number_index = number[1]
-    before = [i for i in left if lines[i].page == lines[number_index].page and line_order(i, lines) < line_order(number_index, lines)]
-    excluded = ("cộng hòa", "độc lập", "số", "ngày")
-    agency = [i for i in before if not any(token in fold_text(lines[i].text) for token in excluded)]
-    if not agency:
-        return None
-    chosen = agency[-1]
-    name = normalize_text(lines[chosen].text)
-    page_indexes = [i for i, line in enumerate(lines) if line.page == lines[chosen].page]
-    split = (min(lines[i].bbox.x0 for i in page_indexes) + max(lines[i].bbox.x1 for i in page_indexes)) / 2
-    height = max(lines[chosen].bbox.y1 - lines[chosen].bbox.y0, 1.0)
-    previous = next((i for i in reversed(agency[:-1]) if line_order(i, lines) < line_order(chosen, lines)), None)
-    if previous is not None:
-        gap = lines[chosen].bbox.y0 - lines[previous].bbox.y1
-        if gap <= height * 1.8 and lines[previous].bbox.x1 >= split - height:
-            name = normalize_text(lines[previous].text) + " " + name
-    return name, chosen
+    above = left[:left.index(number[1][0])]
+    names: list[list[OcrLine]] = []
+    for line in above:
+        starts_name = re.match(rf"(?:{'|'.join(AGENCY_WORDS)})\b", fold_text(line.text))
+        if starts_name or not names:
+            names.append([line])
+        else:
+            names[-1].append(line)
+    return (join(names[-1]), names[-1]) if names else None
 
 
-def find_place_and_date(right: list[int], lines: list[OcrLine]) -> tuple[tuple[str, int] | None, tuple[str, int] | None]:
-    place = None
-    issued = None
-    for index in sorted(right, key=lambda i: line_order(i, lines)):
-        text = normalize_text(lines[index].text)
-        parsed = parse_date(text)
-        if parsed:
-            issued = parsed, index
-            if "," in text:
-                place = text.split(",", 1)[0].strip(), index
-        elif not place and any(char.isalpha() for char in text) and "," in text:
-            place = text.split(",", 1)[0].strip(), index
-    return place, issued
-
-
-def find_document_type(lines: list[OcrLine], number: tuple[str, int] | None) -> str | None:
-    number_text = fold_text(number[0]) if number else ""
-    if "qd" in number_text or "quyet dinh" in number_text:
-        return "quyết định"
-    if "tb" in number_text or "thong bao" in number_text:
-        return "thông báo"
-    if "cv" in number_text or "cong van" in number_text:
-        return "công văn"
-    for line in sorted(lines, key=lambda item: (item.page, item.bbox.y0)):
-        text = fold_text(line.text)
-        if "quyet dinh" in text and len(text.split()) <= 5:
-            return "quyết định"
-        if "thong bao" in text and len(text.split()) <= 6:
-            return "thông báo"
-        if "cong van" in text and len(text.split()) <= 5:
-            return "công văn"
-    return None
-
-
-def find_summary(lines: list[OcrLine]) -> tuple[str, list[int]] | None:
-    ordered = sorted(range(len(lines)), key=lambda i: line_order(i, lines))
-    for index in ordered:
-        line = lines[index]
-        found = after_label(line, "V/v")
-        if found and found[0]:
-            return found[0], [index]
-    title = next((i for i in ordered if fold_text(lines[i].text).strip(" :") in ("quyet dinh", "thong bao", "cong van")), None)
-    if title is None:
-        return None
-    values = []
-    indexes = []
-    for index in ordered[ordered.index(title) + 1:]:
-        text = normalize_text(lines[index].text)
-        folded = fold_text(text)
-        if any(folded.startswith(stop) for stop in ("kinh gui", "can cu", "quyet dinh:", "noi nhan")):
-            break
-        if lines[index].page != lines[title].page or not text:
-            if indexes:
-                break
-            continue
-        if TITLE_PATTERN.match(text):
-            break
-        values.append(text)
-        indexes.append(index)
-    if not values:
-        return None
-    return " ".join(values), indexes
-
-
-def find_recipients(lines: list[OcrLine]) -> tuple[str, list[int]] | None:
-    ordered = sorted(range(len(lines)), key=lambda i: line_order(i, lines))
-    indexes = [i for i in ordered if "noi nhan" in fold_text(lines[i].text)]
-    if not indexes:
-        return None
-    start = max(indexes, key=lambda i: line_order(i, lines))
-    values = []
-    used = []
-    for index in ordered[ordered.index(start):]:
-        line = lines[index]
-        if line.page != lines[start].page:
-            break
-        if index > start and TITLE_PATTERN.match(normalize_text(line.text)):
-            break
+def find_place_and_date(right: list[OcrLine]) -> tuple[Found | None, Found | None]:
+    for line in right:
         text = normalize_text(line.text)
-        if index == start:
-            text = text.split(":", 1)[-1]
-        if text:
-            values.append(text)
-            used.append(index)
-    return ("; ".join(values), used) if values else None
-
-
-def person_like(text: str) -> bool:
-    words = normalize_text(text).split()
-    ignored = ("MẪU", "(Đã ký)")
-    is_page_number = re.fullmatch(r"(?:trang\s*)?\d+", normalize_text(text), re.I)
-    return 2 <= len(words) <= 6 and text.strip() not in ignored and not is_page_number and all(word[:1].isupper() for word in words)
-
-
-def find_signer(lines: list[OcrLine]) -> tuple[tuple[str, int] | None, tuple[str, int] | None]:
-    pages = sorted({line.page for line in lines})
-    for page in reversed(pages):
-        page_indexes = sorted((i for i, line in enumerate(lines) if line.page == page), key=lambda i: line_order(i, lines))
-        titles = [i for i in page_indexes if TITLE_PATTERN.match(normalize_text(lines[i].text))]
-        if not titles and not any("noi nhan" in fold_text(lines[i].text) for i in page_indexes):
-            continue
-        for title_index in reversed(titles):
-            _, x1, _, _, _ = page_metrics(lines, page)
-            midpoint = (min(lines[i].bbox.x0 for i in page_indexes) + x1) / 2
-            below = [i for i in page_indexes if line_order(i, lines) > line_order(title_index, lines)
-                     and (lines[i].bbox.x0 + lines[i].bbox.x1) / 2 > midpoint
-                     and person_like(lines[i].text) and "mẫu" not in fold_text(lines[i].text)
-                     and "da ky" not in fold_text(lines[i].text)]
-            if below:
-                person = below[-1]
-                return (normalize_text(lines[person].text), person), (normalize_text(lines[title_index].text), title_index)
-        if titles:
-            title_index = titles[-1]
-            return None, (normalize_text(lines[title_index].text), title_index)
+        issued = parse_date(text)
+        if issued:
+            place = re.split(r",?\s*ngày", text, maxsplit=1, flags=re.I)[0].strip(" ,")
+            return ((place, [line]) if place and not place[0].isdigit() else None), (issued, [line])
     return None, None
 
 
-def extract_fields(lines: list[OcrLine]) -> list[Field]:
-    out = {name: empty_field(name, label) for name, label in FIELDS}
-    left, right, _ = split_header(lines)
-    number = find_number(left, lines)
-    issuing = find_issuing_body(left, number, lines)
-    if issuing:
-        out["issuing_body"] = value_field("issuing_body", "Cơ quan ban hành", issuing[0], [issuing[1]], lines)
-    if number:
-        out["number_symbol"] = value_field("number_symbol", "Số/ký hiệu", number[0], [number[1]], lines)
-    place, issued = find_place_and_date(right, lines)
-    if place:
-        out["place"] = value_field("place", "Địa danh", place[0], [place[1]], lines)
-    if issued:
-        out["issue_date"] = value_field("issue_date", "Ngày ban hành", issued[0], [issued[1]], lines)
-    kind = find_document_type(lines, number)
-    if kind:
-        out["document_type"] = value_field("document_type", "Loại văn bản", kind, [], lines)
-    summary = find_summary(lines)
-    if summary:
-        out["summary"] = value_field("summary", "Trích yếu", summary[0], summary[1], lines, 0.8)
-    recipients = find_recipients(lines)
-    if recipients:
-        out["recipients"] = value_field("recipients", "Nơi nhận", recipients[0], recipients[1], lines, 0.85)
-    signer, title = find_signer(lines)
-    if signer:
-        out["signer"] = value_field("signer", "Người ký", signer[0], [signer[1]], lines, 0.75)
+def find_title(lines: list[OcrLine]) -> Found | None:
+    """Dòng chỉ chứa tên loại văn bản, ví dụ QUYẾT ĐỊNH."""
+    names = {fold_text(title): title for title in TITLES}
+    for line in lines:
+        name = names.get(fold_text(line.text).strip(" .:"))
+        if name:
+            return name, [line]
+    return None
+
+
+def find_document_type(lines: list[OcrLine], title: Found | None, number: Found | None) -> Found | None:
     if title:
-        out["signer_title"] = value_field("signer_title", "Chức vụ", title[0], [title[1]], lines, 0.75)
-    return [out[name] for name, _ in FIELDS]
+        return title
+    if number:
+        for part in re.split(r"[/-]", number[0])[1:]:
+            if part in SYMBOLS:
+                return SYMBOLS[part], number[1]
+    # Công văn không ghi tên loại, nhận ra nhờ "V/v" hoặc "Kính gửi".
+    for line in lines:
+        if SUMMARY_MARK.match(line.text.strip()) or fold_text(line.text).startswith("kinh gui"):
+            return "công văn", [line]
+    return None
+
+
+def find_summary(lines: list[OcrLine], left: list[OcrLine], title: Found | None, height: float) -> Found | None:
+    # Có tên loại văn bản thì "V/v" (nếu có) chỉ được tính ở cột trái.
+    for source in ((left,) if title else (left, lines)):
+        for index, line in enumerate(source):
+            if SUMMARY_MARK.match(line.text.strip()):
+                used = [line]
+                for following in source[index + 1:]:
+                    if source is lines or gap(used[-1], following) > height:
+                        break
+                    used.append(following)
+                return SUMMARY_MARK.sub("", join(used)), used
+    if title is None:
+        return None
+    # Quyết định, thông báo: trích yếu là các dòng căn giữa ngay dưới tên loại.
+    used = []
+    previous = title[1][0]
+    for line in lines[lines.index(previous) + 1:]:
+        if fold_text(line.text).startswith(BODY_STARTS) or is_upper(line.text) or gap(previous, line) > height * 1.5:
+            break
+        if abs(center(line) - center(title[1][0])) > height * 3:
+            break
+        used.append(line)
+        previous = line
+    return (join(used), used) if used else None
+
+
+def find_footer(lines: list[OcrLine], height: float) -> tuple[OcrLine | None, list[OcrLine]]:
+    """Trả về dòng "Nơi nhận" và các dòng thuộc khối chữ ký bên phải."""
+    page = max(line.page for line in lines)
+    marker = next((line for line in reversed(lines)
+                   if line.page == page and fold_text(line.text).startswith("noi nhan")), None)
+    recipient_marker = next((line for line in reversed(lines)
+                             if fold_text(line.text).startswith("noi nhan")), None)
+    on_page = [line for line in lines if line.page == page]
+    top = min(line.bbox.y0 for line in on_page)
+    bottom = max(line.bbox.y1 for line in on_page)
+    middle = (min(line.bbox.x0 for line in on_page) + max(line.bbox.x1 for line in on_page)) / 2
+    start = marker.bbox.y0 - height * 2 if marker else top
+    signature = [line for line in on_page if line.bbox.y0 >= start and center(line) >= middle]
+    return recipient_marker, signature
+
+
+def find_recipients(lines: list[OcrLine], marker: OcrLine | None, signature: list[OcrLine], height: float) -> Found | None:
+    if marker is None:
+        return None
+    first = re.sub(r"^.*?nhận\s*:?", "", normalize_text(marker.text), flags=re.I).strip(" -;.")
+    values = [first] if first else []
+    used = [marker]
+    for line in lines:
+        if line.page != marker.page or line.bbox.y0 <= marker.bbox.y0 or line in signature:
+            continue
+        if gap(used[-1], line) > height * 2:
+            break
+        values.append(normalize_text(line.text).strip(" -;."))
+        used.append(line)
+    return ("; ".join(values), used) if values else None
+
+
+def is_person(text: str) -> bool:
+    words = text.split()
+    return 2 <= len(words) <= 6 and all(word.isalpha() and word[0].isupper() for word in words)
+
+
+def find_signer(signature: list[OcrLine], height: float) -> tuple[Found | None, Found | None]:
+    """Chức vụ là khối chữ in hoa, người ký là dòng tên riêng bên dưới."""
+    start = next((i for i, line in enumerate(signature) if is_upper(line.text)), None)
+    if start is None:
+        return None, None
+    title = [signature[start]]
+    for line in signature[start + 1:]:
+        if not is_upper(line.text) or gap(title[-1], line) > height * 1.2:
+            break
+        title.append(line)
+    below = signature[start + len(title):]
+    person = next((line for line in below if is_person(normalize_text(line.text))), None)
+    return ((normalize_text(person.text), [person]) if person else None), (join(title), title)
+
+
+def extract_fields(lines: list[OcrLine]) -> list[Field]:
+    ordered = sorted((line for line in lines if not is_watermark(line)),
+                     key=lambda line: (line.page, line.bbox.y0, line.bbox.x0))
+    found: dict[str, Found | None] = {}
+    if ordered:
+        height = line_height(ordered)
+        left, right = split_header(ordered, height)
+        title = find_title(ordered)
+        marker, signature = find_footer(ordered, height)
+        number = find_number(left)
+        found["number_symbol"] = number
+        found["issuing_body"] = find_issuing_body(left, number)
+        found["place"], found["issue_date"] = find_place_and_date(right)
+        found["document_type"] = find_document_type(ordered, title, number)
+        found["summary"] = find_summary(ordered, left, title, height)
+        found["recipients"] = find_recipients(ordered, marker, signature, height)
+        found["signer"], found["signer_title"] = find_signer(signature, height)
+    fields = []
+    for name, label in FIELDS:
+        if not found.get(name):
+            fields.append(Field(name=name, label=label))
+            continue
+        value, used = found[name]
+        indexes = [i for i, line in enumerate(lines) if any(line is item for item in used)]
+        confidence = min(max(0.0, min(1.0, line.confidence)) for line in used)
+        fields.append(Field(name=name, label=label, value=value, raw=value, confidence=round(confidence, 3), line_indexes=indexes))
+    return fields

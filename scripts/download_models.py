@@ -1,29 +1,32 @@
-"""Tải cấu hình và trọng số VietOCR cần thiết."""
+"""Tải cấu hình và trọng số VietOCR vào thư mục models."""
 
 from pathlib import Path
 from urllib.request import urlopen
 
+from vietocr.tool.config import Cfg
 
-ROOT = Path(__file__).resolve().parent.parent
-MODEL_DIR = ROOT / "models"
-CONFIG_URL = "https://raw.githubusercontent.com/pbcquoc/vietocr/master/config/vgg-transformer.yml"
-WEIGHTS_URL = "https://vocr.vn/data/vietocr/vgg_transformer.pth"
+MODEL_DIR = Path(__file__).resolve().parent.parent / "models"
+NAME = "vgg_transformer"
 
 
 def download(url: str, destination: Path) -> None:
-    """Tải một tệp nếu tệp chưa có."""
-    if destination.is_file():
-        return
-    with urlopen(url, timeout=60) as response, destination.open("wb") as output:
+    """Tải vào tệp tạm trước, tải xong mới đổi tên để không để lại tệp hỏng."""
+    temporary = destination.with_suffix(".part")
+    with urlopen(url, timeout=60) as response, temporary.open("wb") as output:
         while chunk := response.read(1024 * 1024):
             output.write(chunk)
+    temporary.replace(destination)
 
 
-def main() -> None:
-    """Tải các tệp mô hình vào thư mục models."""
-    MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    download(CONFIG_URL, MODEL_DIR / "vgg_transformer.yml")
-    download(WEIGHTS_URL, MODEL_DIR / "vgg_transformer.pth")
+def main(model_dir: Path = MODEL_DIR) -> None:
+    model_dir.mkdir(parents=True, exist_ok=True)
+    config = Cfg.load_config_from_name(NAME)
+    config.save(str(model_dir / f"{NAME}.yml"))
+    weights = model_dir / f"{NAME}.pth"
+    if not weights.is_file():
+        print("Đang tải mô hình, khoảng 150 MB...")
+        download(config["weights"], weights)
+    print("Đã có đủ mô hình trong", model_dir)
 
 
 if __name__ == "__main__":

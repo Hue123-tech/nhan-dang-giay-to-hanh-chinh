@@ -8,3 +8,4 @@ models/
 .tmp/
 pytest-cache-files-*/
 tasks/
+.claude/

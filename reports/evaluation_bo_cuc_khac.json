@@ -1,0 +1,357 @@
+{
+  "n": 4,
+  "document_type_accuracy": 1.0,
+  "cer_on_field_values": 0.03015873015873016,
+  "wer_on_field_values": 0.06870229007633588,
+  "seconds_per_document": 15.622131725016516,
+  "document_type_metrics": {
+    "administrative": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "birth_certificate": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "citizen_id": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "field_metrics": {
+    "document_type": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "issue_date": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "issuing_body": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "number_symbol": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "place": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "recipients": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "signer": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "signer_title": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "summary": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "date_of_birth": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "full_name": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "nationality": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "number": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "place_of_origin": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "place_of_residence": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "sex": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "valid_until": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ethnicity": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "father_full_name": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "mother_full_name": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "place_of_birth": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "registration_date": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "wrong_fields": [
+    {
+      "file": "letter.png",
+      "field": "signer_title",
+      "expected": "TL. CỤC TRƯỞNG TRƯỞNG PHÒNG KẾ HOẠCH",
+      "got": "TL. CỤC TRƯỞNG TRƯỞNG PHÒNG KÊ HOẠCH"
+    },
+    {
+      "file": "decision.png",
+      "field": "place",
+      "expected": "Đồi Thông",
+      "got": "Đổi Thông"
+    },
+    {
+      "file": "decision.png",
+      "field": "recipients",
+      "expected": "Như Điều 1; Lưu: VT",
+      "got": "Như điều 1; Lưu: VT"
+    },
+    {
+      "file": "birth.png",
+      "field": "full_name",
+      "expected": "PHAN TUỆ LÂM",
+      "got": "phan tuệ lâm"
+    },
+    {
+      "file": "birth.png",
+      "field": "mother_full_name",
+      "expected": "LƯƠNG THỊ HÀ",
+      "got": "Lương THị Hà"
+    }
+  ],
+  "documents": [
+    {
+      "file": "letter.png",
+      "expected_type": "administrative",
+      "got_type": "administrative",
+      "seconds": 25.663366200053133,
+      "fields": {
+        "issuing_body": "CỤC THỦY LỢI MIỀN BẮC",
+        "number_symbol": "1208/TLMB-KHTC",
+        "place": "Bắc Sơn",
+        "issue_date": "2025-07-28",
+        "document_type": "công văn",
+        "summary": "đôn đốc nộp báo cáo quyết toán kinh phí quý II năm 2025",
+        "recipients": "Như trên; Cục trưởng (để b/c); Lưu: VT, KHTC",
+        "signer": "Hoàng Thị Thanh Xuân",
+        "signer_title": "TL. CỤC TRƯỞNG TRƯỞNG PHÒNG KẾ HOẠCH"
+      },
+      "predicted": {
+        "issuing_body": "CỤC THỦY LỢI MIỀN BẮC",
+        "number_symbol": "1208/TLMB-KHTC",
+        "place": "Bắc Sơn",
+        "issue_date": "2025-07-28",
+        "document_type": "công văn",
+        "summary": "đôn đốc nộp báo cáo quyết toán kinh phí quý II năm 2025",
+        "recipients": "Như trên; Cục trưởng (để b/c); Lưu: VT, KHTC",
+        "signer": "Hoàng Thị Thanh Xuân",
+        "signer_title": "TL. CỤC TRƯỞNG TRƯỞNG PHÒNG KÊ HOẠCH"
+      }
+    },
+    {
+      "file": "decision.png",
+      "expected_type": "administrative",
+      "got_type": "administrative",
+      "seconds": 14.94451790000312,
+      "fields": {
+        "issuing_body": "TRƯỜNG THPT ĐỒI THÔNG",
+        "number_symbol": "36/QĐ-THPTĐT",
+        "place": "Đồi Thông",
+        "issue_date": "2025-10-09",
+        "document_type": "quyết định",
+        "summary": "Về việc khen thưởng học sinh có thành tích xuất sắc học kỳ I năm học 2025 - 2026",
+        "recipients": "Như Điều 1; Lưu: VT",
+        "signer": "Bùi Ngọc Sơn",
+        "signer_title": "HIỆU TRƯỞNG"
+      },
+      "predicted": {
+        "issuing_body": "TRƯỜNG THPT ĐỒI THÔNG",
+        "number_symbol": "36/QĐ-THPTĐT",
+        "place": "Đổi Thông",
+        "issue_date": "2025-10-09",
+        "document_type": "quyết định",
+        "summary": "Về việc khen thưởng học sinh có thành tích xuất sắc học kỳ I năm học 2025 - 2026",
+        "recipients": "Như điều 1; Lưu: VT",
+        "signer": "Bùi Ngọc Sơn",
+        "signer_title": "HIỆU TRƯỞNG"
+      }
+    },
+    {
+      "file": "cccd.png",
+      "expected_type": "citizen_id",
+      "got_type": "citizen_id",
+      "seconds": 8.040800499962643,
+      "fields": {
+        "number": "000987654321",
+        "full_name": "ĐẶNG HOÀNG YẾN NHI",
+        "date_of_birth": "1998-11-17",
+        "sex": "Nữ",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Yên Thượng, Suối Hoa, Bắc Sơn",
+        "place_of_residence": "Tổ 7 Phường Lạc Viên, Bắc Sơn",
+        "valid_until": "2038-11-17"
+      },
+      "predicted": {
+        "number": "000987654321",
+        "full_name": "ĐẶNG HOÀNG YẾN NHI",
+        "date_of_birth": "1998-11-17",
+        "sex": "Nữ",
+        "nationality": "Việt Nam",
+        "place_of_origin": "Yên Thượng, Suối Hoa, Bắc Sơn",
+        "place_of_residence": "Tổ 7 Phường Lạc Viên, Bắc Sơn",
+        "valid_until": "2038-11-17"
+      }
+    },
+    {
+      "file": "birth.png",
+      "expected_type": "birth_certificate",
+      "got_type": "birth_certificate",
+      "seconds": 13.839842300047167,
+      "fields": {
+        "number": "58/2023",
+        "full_name": "PHAN TUỆ LÂM",
+        "date_of_birth": "2023-09-21",
+        "sex": "Nam",
+        "place_of_birth": "Trạm y tế xã Suối Hoa, tỉnh Bắc Sơn",
+        "ethnicity": "Tày",
+        "nationality": "Việt Nam",
+        "father_full_name": "PHAN VĂN KIÊN",
+        "mother_full_name": "LƯƠNG THỊ HÀ",
+        "registration_date": "2023-10-05"
+      },
+      "predicted": {
+        "number": "58/2023",
+        "full_name": "phan tuệ lâm",
+        "date_of_birth": "2023-09-21",
+        "sex": "Nam",
+        "place_of_birth": "Trạm y tế xã Suối Hoa, tỉnh Bắc Sơn",
+        "ethnicity": "Tày",
+        "nationality": "Việt Nam",
+        "father_full_name": "PHAN VĂN KIÊN",
+        "mother_full_name": "Lương THị Hà",
+        "registration_date": "2023-10-05"
+      }
+    }
+  ]
+}

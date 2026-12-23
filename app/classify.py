@@ -1,4 +1,5 @@
 from difflib import SequenceMatcher
+import re
 
 from app.schemas import DocType, OcrLine
 from app.text import fold_text
@@ -24,9 +25,20 @@ def _match(text: str, keyword: str) -> float:
 def classify(lines: list[OcrLine]) -> tuple[DocType, float]:
     if not lines:
         return DocType.unknown, 0.0
+    folded = [fold_text(line.text) for line in lines]
+    motto = {"cong hoa xa hoi chu nghia viet nam", "doc lap tu do hanh phuc"}
+    usable = [text for text in folded if text not in motto]
+    if not usable:
+        return DocType.unknown, 0.0
+    has_number = any(re.search(r"\b\d+\s*/\s*(?:\d{4}\s*/\s*)?[a-z][a-z0-9./-]*", text) for text in usable)
+    has_letter_marker = any(text.startswith(("v/v", "kinh gui")) for text in usable)
+    has_title = any(text.strip(" :") in ("quyet dinh", "thong bao", "cong van") for text in usable)
+    if has_number and has_letter_marker and not has_title:
+        return DocType.administrative, 0.9
     scores = {kind: 0.0 for kind in KEYWORDS}
-    for line in lines:
-        text = fold_text(line.text)
+    for line, text in zip(lines, folded):
+        if text in motto:
+            continue
         for kind, keywords in KEYWORDS.items():
             for keyword, weight in keywords:
                 if kind == DocType.administrative and keyword in ("quyet dinh", "cong van", "thong bao") and len(text.split()) > 4:

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiểm tra giấy tờ</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar"><a href="/">Danh sách giấy tờ</a><strong id="heading">Kiểm tra giấy tờ</strong></header>
+  <main class="review-layout">
+    <section class="scan-panel" aria-label="Ảnh giấy tờ">
+      <div class="scan-tools"><button id="zoom-out" title="Thu nhỏ" aria-label="Thu nhỏ">−</button><button id="zoom-in" title="Phóng to" aria-label="Phóng to">+</button><button id="fit" title="Vừa chiều rộng">Vừa chiều rộng</button><button id="prev-page" title="Trang trước">‹</button><span id="page-label">1 / 1</span><button id="next-page" title="Trang sau">›</button></div>
+      <div id="scan-viewport"><img id="scan" alt="Trang giấy tờ"><div id="outline" hidden></div></div>
+    </section>
+    <section class="form-panel">
+      <div class="form-head"><label>Loại giấy tờ<select id="doc-type"><option value="administrative">Văn bản hành chính</option><option value="citizen_id">Căn cước công dân</option><option value="birth_certificate">Giấy khai sinh</option><option value="unknown">Chưa xác định</option></select></label><span id="status" class="status"></span></div>
+      <form id="fields-form"><div id="fields"></div></form>
+      <div id="message" class="message" role="status"></div>
+      <div class="review-actions"><button id="save" class="primary" type="button">Lưu</button><button id="save-next" type="button">Lưu và mở tiếp</button><button id="export" type="button">Xuất JSON</button><button id="delete" class="danger" type="button">Xóa</button></div>
+    </section>
+  </main>
+  <script src="/static/review.js"></script>
+</body>
+</html>
