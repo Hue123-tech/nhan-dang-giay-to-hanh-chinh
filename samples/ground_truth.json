@@ -1,0 +1,407 @@
+[
+  {
+    "file": "administrative_01.png",
+    "type": "administrative",
+    "fields": {
+      "issuing_body": "ỦY BAN NHÂN DÂN HƯ CẤU",
+      "number_symbol": "01/UBND-HC",
+      "place": "Hà Nội",
+      "issue_date": "2024-02-03",
+      "document_type": "công văn",
+      "summary": "Về việc thử nghiệm dữ liệu hư cấu",
+      "recipients": "Phòng thử nghiệm",
+      "signer": "Nguyễn An Bình",
+      "signer_title": "CHỦ TỊCH"
+    },
+    "line_texts": [
+      "ỦY BAN NHÂN DÂN HƯ CẤU",
+      "Số/ký hiệu: 01/UBND-HC",
+      "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "Hà Nội, ngày 3 tháng 2 năm 2024",
+      "CÔNG VĂN",
+      "V/v: Về việc thử nghiệm dữ liệu hư cấu",
+      "Nơi nhận:",
+      "- Phòng thử nghiệm",
+      "CHỦ TỊCH",
+      "Nguyễn An Bình"
+    ]
+  },
+  {
+    "file": "administrative_02.png",
+    "type": "administrative",
+    "fields": {
+      "issuing_body": "ỦY BAN NHÂN DÂN HƯ CẤU",
+      "number_symbol": "02/UBND-HC",
+      "place": "Hà Nội",
+      "issue_date": "2024-02-03",
+      "document_type": "quyết định",
+      "summary": "Về việc thử nghiệm dữ liệu hư cấu",
+      "recipients": "Phòng thử nghiệm",
+      "signer": "Trần Minh Khoa",
+      "signer_title": "CHỦ TỊCH"
+    },
+    "line_texts": [
+      "ỦY BAN NHÂN DÂN HƯ CẤU",
+      "Số/ký hiệu: 02/UBND-HC",
+      "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "Hà Nội, ngày 3 tháng 2 năm 2024",
+      "QUYẾT ĐỊNH",
+      "V/v: Về việc thử nghiệm dữ liệu hư cấu",
+      "Nơi nhận:",
+      "- Phòng thử nghiệm",
+      "CHỦ TỊCH",
+      "Trần Minh Khoa"
+    ]
+  },
+  {
+    "file": "administrative_03.png",
+    "type": "administrative",
+    "fields": {
+      "issuing_body": "ỦY BAN NHÂN DÂN HƯ CẤU",
+      "number_symbol": "03/UBND-HC",
+      "place": "Hà Nội",
+      "issue_date": "2024-02-03",
+      "document_type": "công văn",
+      "summary": "Về việc thử nghiệm dữ liệu hư cấu",
+      "recipients": "Phòng thử nghiệm",
+      "signer": "Lê Gia Hân",
+      "signer_title": "CHỦ TỊCH"
+    },
+    "line_texts": [
+      "ỦY BAN NHÂN DÂN HƯ CẤU",
+      "Số/ký hiệu: 03/UBND-HC",
+      "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "Hà Nội, ngày 3 tháng 2 năm 2024",
+      "CÔNG VĂN",
+      "V/v: Về việc thử nghiệm dữ liệu hư cấu",
+      "Nơi nhận:",
+      "- Phòng thử nghiệm",
+      "CHỦ TỊCH",
+      "Lê Gia Hân"
+    ]
+  },
+  {
+    "file": "administrative_04.png",
+    "type": "administrative",
+    "fields": {
+      "issuing_body": "ỦY BAN NHÂN DÂN HƯ CẤU",
+      "number_symbol": "04/UBND-HC",
+      "place": "Hà Nội",
+      "issue_date": "2024-02-03",
+      "document_type": "quyết định",
+      "summary": "Về việc thử nghiệm dữ liệu hư cấu",
+      "recipients": "Phòng thử nghiệm",
+      "signer": "Phạm Thu Hà",
+      "signer_title": "CHỦ TỊCH"
+    },
+    "line_texts": [
+      "ỦY BAN NHÂN DÂN HƯ CẤU",
+      "Số/ký hiệu: 04/UBND-HC",
+      "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "Hà Nội, ngày 3 tháng 2 năm 2024",
+      "QUYẾT ĐỊNH",
+      "V/v: Về việc thử nghiệm dữ liệu hư cấu",
+      "Nơi nhận:",
+      "- Phòng thử nghiệm",
+      "CHỦ TỊCH",
+      "Phạm Thu Hà"
+    ]
+  },
+  {
+    "file": "administrative_05.png",
+    "type": "administrative",
+    "fields": {
+      "issuing_body": "ỦY BAN NHÂN DÂN HƯ CẤU",
+      "number_symbol": "05/UBND-HC",
+      "place": "Hà Nội",
+      "issue_date": "2024-02-03",
+      "document_type": "công văn",
+      "summary": "Về việc thử nghiệm dữ liệu hư cấu",
+      "recipients": "Phòng thử nghiệm",
+      "signer": "Đỗ Quốc Bảo",
+      "signer_title": "CHỦ TỊCH"
+    },
+    "line_texts": [
+      "ỦY BAN NHÂN DÂN HƯ CẤU",
+      "Số/ký hiệu: 05/UBND-HC",
+      "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "Hà Nội, ngày 3 tháng 2 năm 2024",
+      "CÔNG VĂN",
+      "V/v: Về việc thử nghiệm dữ liệu hư cấu",
+      "Nơi nhận:",
+      "- Phòng thử nghiệm",
+      "CHỦ TỊCH",
+      "Đỗ Quốc Bảo"
+    ]
+  },
+  {
+    "file": "citizen_id_01.png",
+    "type": "citizen_id",
+    "fields": {
+      "number": "000000000001",
+      "full_name": "Nguyễn An Bình",
+      "date_of_birth": "2001-02-03",
+      "sex": "Nam",
+      "nationality": "Việt Nam",
+      "place_of_origin": "Đà Nẵng",
+      "place_of_residence": "Hà Nội",
+      "valid_until": "2031-02-03"
+    },
+    "line_texts": [
+      "CĂN CƯỚC CÔNG DÂN",
+      "Số / No.: 000000000001",
+      "Họ và tên / Full name: Nguyễn An Bình",
+      "Ngày sinh / Date of birth: 03/02/2001",
+      "Giới tính / Sex: Nam",
+      "Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Đà Nẵng",
+      "Nơi thường trú / Place of residence: Hà Nội",
+      "Có giá trị đến / Date of expiry: 03/02/2031"
+    ]
+  },
+  {
+    "file": "citizen_id_02.png",
+    "type": "citizen_id",
+    "fields": {
+      "number": "000000000002",
+      "full_name": "Trần Minh Khoa",
+      "date_of_birth": "2001-02-03",
+      "sex": "Nam",
+      "nationality": "Việt Nam",
+      "place_of_origin": "Đà Nẵng",
+      "place_of_residence": "Hà Nội",
+      "valid_until": "2031-02-03"
+    },
+    "line_texts": [
+      "CĂN CƯỚC CÔNG DÂN",
+      "Số / No.: 000000000002",
+      "Họ và tên / Full name: Trần Minh Khoa",
+      "Ngày sinh / Date of birth: 03/02/2001",
+      "Giới tính / Sex: Nam",
+      "Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Đà Nẵng",
+      "Nơi thường trú / Place of residence: Hà Nội",
+      "Có giá trị đến / Date of expiry: 03/02/2031"
+    ]
+  },
+  {
+    "file": "citizen_id_03.png",
+    "type": "citizen_id",
+    "fields": {
+      "number": "000000000003",
+      "full_name": "Lê Gia Hân",
+      "date_of_birth": "2001-02-03",
+      "sex": "Nam",
+      "nationality": "Việt Nam",
+      "place_of_origin": "Đà Nẵng",
+      "place_of_residence": "Hà Nội",
+      "valid_until": "2031-02-03"
+    },
+    "line_texts": [
+      "CĂN CƯỚC CÔNG DÂN",
+      "Số / No.: 000000000003",
+      "Họ và tên / Full name: Lê Gia Hân",
+      "Ngày sinh / Date of birth: 03/02/2001",
+      "Giới tính / Sex: Nam",
+      "Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Đà Nẵng",
+      "Nơi thường trú / Place of residence: Hà Nội",
+      "Có giá trị đến / Date of expiry: 03/02/2031"
+    ]
+  },
+  {
+    "file": "citizen_id_04.png",
+    "type": "citizen_id",
+    "fields": {
+      "number": "000000000004",
+      "full_name": "Phạm Thu Hà",
+      "date_of_birth": "2001-02-03",
+      "sex": "Nam",
+      "nationality": "Việt Nam",
+      "place_of_origin": "Đà Nẵng",
+      "place_of_residence": "Hà Nội",
+      "valid_until": "2031-02-03"
+    },
+    "line_texts": [
+      "CĂN CƯỚC CÔNG DÂN",
+      "Số / No.: 000000000004",
+      "Họ và tên / Full name: Phạm Thu Hà",
+      "Ngày sinh / Date of birth: 03/02/2001",
+      "Giới tính / Sex: Nam",
+      "Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Đà Nẵng",
+      "Nơi thường trú / Place of residence: Hà Nội",
+      "Có giá trị đến / Date of expiry: 03/02/2031"
+    ]
+  },
+  {
+    "file": "citizen_id_05.png",
+    "type": "citizen_id",
+    "fields": {
+      "number": "000000000005",
+      "full_name": "Đỗ Quốc Bảo",
+      "date_of_birth": "2001-02-03",
+      "sex": "Nam",
+      "nationality": "Việt Nam",
+      "place_of_origin": "Đà Nẵng",
+      "place_of_residence": "Hà Nội",
+      "valid_until": "2031-02-03"
+    },
+    "line_texts": [
+      "CĂN CƯỚC CÔNG DÂN",
+      "Số / No.: 000000000005",
+      "Họ và tên / Full name: Đỗ Quốc Bảo",
+      "Ngày sinh / Date of birth: 03/02/2001",
+      "Giới tính / Sex: Nam",
+      "Quốc tịch / Nationality: Việt Nam",
+      "Quê quán / Place of origin: Đà Nẵng",
+      "Nơi thường trú / Place of residence: Hà Nội",
+      "Có giá trị đến / Date of expiry: 03/02/2031"
+    ]
+  },
+  {
+    "file": "birth_certificate_01.png",
+    "type": "birth_certificate",
+    "fields": {
+      "number": "KS-001",
+      "full_name": "Nguyễn An Bình",
+      "date_of_birth": "2001-02-03",
+      "sex": "Nam",
+      "place_of_birth": "Hải Phòng",
+      "ethnicity": "Kinh",
+      "nationality": "Việt Nam",
+      "father_full_name": "Trần Văn Hư Cấu",
+      "mother_full_name": "Lê Thị Hư Cấu",
+      "registration_date": "2001-02-10"
+    },
+    "line_texts": [
+      "GIẤY KHAI SINH",
+      "Số: KS-001",
+      "Họ và tên: Nguyễn An Bình",
+      "Ngày sinh: 03/02/2001",
+      "Giới tính: Nam",
+      "Nơi sinh: Hải Phòng",
+      "Dân tộc: Kinh",
+      "Quốc tịch: Việt Nam",
+      "Họ tên cha: Trần Văn Hư Cấu",
+      "Họ tên mẹ: Lê Thị Hư Cấu",
+      "Ngày đăng ký: 10/02/2001"
+    ]
+  },
+  {
+    "file": "birth_certificate_02.png",
+    "type": "birth_certificate",
+    "fields": {
+      "number": "KS-002",
+      "full_name": "Trần Minh Khoa",
+      "date_of_birth": "2001-02-03",
+      "sex": "Nam",
+      "place_of_birth": "Hải Phòng",
+      "ethnicity": "Kinh",
+      "nationality": "Việt Nam",
+      "father_full_name": "Trần Văn Hư Cấu",
+      "mother_full_name": "Lê Thị Hư Cấu",
+      "registration_date": "2001-02-10"
+    },
+    "line_texts": [
+      "GIẤY KHAI SINH",
+      "Số: KS-002",
+      "Họ và tên: Trần Minh Khoa",
+      "Ngày sinh: 03/02/2001",
+      "Giới tính: Nam",
+      "Nơi sinh: Hải Phòng",
+      "Dân tộc: Kinh",
+      "Quốc tịch: Việt Nam",
+      "Họ tên cha: Trần Văn Hư Cấu",
+      "Họ tên mẹ: Lê Thị Hư Cấu",
+      "Ngày đăng ký: 10/02/2001"
+    ]
+  },
+  {
+    "file": "birth_certificate_03.png",
+    "type": "birth_certificate",
+    "fields": {
+      "number": "KS-003",
+      "full_name": "Lê Gia Hân",
+      "date_of_birth": "2001-02-03",
+      "sex": "Nam",
+      "place_of_birth": "Hải Phòng",
+      "ethnicity": "Kinh",
+      "nationality": "Việt Nam",
+      "father_full_name": "Trần Văn Hư Cấu",
+      "mother_full_name": "Lê Thị Hư Cấu",
+      "registration_date": "2001-02-10"
+    },
+    "line_texts": [
+      "GIẤY KHAI SINH",
+      "Số: KS-003",
+      "Họ và tên: Lê Gia Hân",
+      "Ngày sinh: 03/02/2001",
+      "Giới tính: Nam",
+      "Nơi sinh: Hải Phòng",
+      "Dân tộc: Kinh",
+      "Quốc tịch: Việt Nam",
+      "Họ tên cha: Trần Văn Hư Cấu",
+      "Họ tên mẹ: Lê Thị Hư Cấu",
+      "Ngày đăng ký: 10/02/2001"
+    ]
+  },
+  {
+    "file": "birth_certificate_04.png",
+    "type": "birth_certificate",
+    "fields": {
+      "number": "KS-004",
+      "full_name": "Phạm Thu Hà",
+      "date_of_birth": "2001-02-03",
+      "sex": "Nam",
+      "place_of_birth": "Hải Phòng",
+      "ethnicity": "Kinh",
+      "nationality": "Việt Nam",
+      "father_full_name": "Trần Văn Hư Cấu",
+      "mother_full_name": "Lê Thị Hư Cấu",
+      "registration_date": "2001-02-10"
+    },
+    "line_texts": [
+      "GIẤY KHAI SINH",
+      "Số: KS-004",
+      "Họ và tên: Phạm Thu Hà",
+      "Ngày sinh: 03/02/2001",
+      "Giới tính: Nam",
+      "Nơi sinh: Hải Phòng",
+      "Dân tộc: Kinh",
+      "Quốc tịch: Việt Nam",
+      "Họ tên cha: Trần Văn Hư Cấu",
+      "Họ tên mẹ: Lê Thị Hư Cấu",
+      "Ngày đăng ký: 10/02/2001"
+    ]
+  },
+  {
+    "file": "birth_certificate_05.png",
+    "type": "birth_certificate",
+    "fields": {
+      "number": "KS-005",
+      "full_name": "Đỗ Quốc Bảo",
+      "date_of_birth": "2001-02-03",
+      "sex": "Nam",
+      "place_of_birth": "Hải Phòng",
+      "ethnicity": "Kinh",
+      "nationality": "Việt Nam",
+      "father_full_name": "Trần Văn Hư Cấu",
+      "mother_full_name": "Lê Thị Hư Cấu",
+      "registration_date": "2001-02-10"
+    },
+    "line_texts": [
+      "GIẤY KHAI SINH",
+      "Số: KS-005",
+      "Họ và tên: Đỗ Quốc Bảo",
+      "Ngày sinh: 03/02/2001",
+      "Giới tính: Nam",
+      "Nơi sinh: Hải Phòng",
+      "Dân tộc: Kinh",
+      "Quốc tịch: Việt Nam",
+      "Họ tên cha: Trần Văn Hư Cấu",
+      "Họ tên mẹ: Lê Thị Hư Cấu",
+      "Ngày đăng ký: 10/02/2001"
+    ]
+  }
+]
