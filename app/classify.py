@@ -12,10 +12,20 @@ KEYWORDS = {
     DocType.driver_license: (("giay phep lai xe", 5), ("driver's license", 3), ("hang/class", 2)),
 }
 
+# Tên loại đứng riêng một dòng ở đầu văn bản hành chính.
+ADMIN_TITLES = {"quyet dinh", "thong bao", "cong van", "nghi dinh", "nghi quyet", "thong tu", "chi thi", "to trinh",
+                "bao cao", "ke hoach", "giay moi", "bien ban"}
+# Tên giấy tờ chỉ được tính ở dòng ngắn, vì văn bản khác có thể nhắc đến chúng trong câu dài.
+CARD_TITLES = {"can cuoc cong dan", "can cuoc", "giay khai sinh", "trich luc khai sinh", "giay phep lai xe",
+               "driver's license"}
+
 
 def _match(text: str, keyword: str) -> float:
     if keyword in text:
         return 1.0
+    # Từ khóa ngắn phải khớp chính xác: "căn cứ" rất giống "căn cước", "cơ quan" giống "quê quán".
+    if len(keyword) < 10:
+        return 0.0
     words = text.split()
     parts = keyword.split()
     if len(parts) == 1:
@@ -33,9 +43,11 @@ def classify(lines: list[OcrLine]) -> tuple[DocType, float]:
         return DocType.unknown, 0.0
     has_number = any(re.search(r"\b\d+\s*/\s*(?:\d{4}\s*/\s*)?[a-z][a-z0-9./-]*", text) for text in usable)
     has_letter_marker = any(text.startswith(("v/v", "kinh gui")) for text in usable)
-    has_title = any(text.strip(" :") in ("quyet dinh", "thong bao", "cong van") for text in usable)
+    has_title = any(text.strip(" :.") in ADMIN_TITLES for text in usable)
     if has_number and has_letter_marker and not has_title:
         return DocType.administrative, 0.9
+    if has_number and has_title:
+        return DocType.administrative, 0.95
     scores = {kind: 0.0 for kind in KEYWORDS}
     for line, text in zip(lines, folded):
         if text in motto:
@@ -44,8 +56,7 @@ def classify(lines: list[OcrLine]) -> tuple[DocType, float]:
             for keyword, weight in keywords:
                 if kind == DocType.administrative and keyword in ("quyet dinh", "cong van", "thong bao") and len(text.split()) > 4:
                     continue
-                # Văn bản khác có thể nhắc đến giấy phép lái xe trong câu dài.
-                if kind == DocType.driver_license and len(text.split()) > 7:
+                if keyword in CARD_TITLES and len(text.split()) > 7:
                     continue
                 quality = _match(text, keyword)
                 if quality >= 0.78:

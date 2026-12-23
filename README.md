@@ -48,7 +48,7 @@ Các bài kiểm tra dùng OCR giả. Bài kiểm tra tải mô hình thật đ�
 .\.venv\Scripts\python.exe scripts/evaluate.py
 ```
 
-Lệnh này đọc 24 ảnh trong `samples/` bằng mô hình thật và ghi kết quả vào `reports/`, mất khoảng 5 đến 10 phút.
+Lệnh này đọc 24 ảnh trong `samples/` bằng mô hình thật và ghi kết quả vào `reports/`, mất khoảng 10 đến 15 phút.
 
 ## Giới hạn
 

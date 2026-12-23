@@ -3,7 +3,7 @@
   "document_type_accuracy": 1.0,
   "cer_on_field_values": 0.0007249003262051468,
   "wer_on_field_values": 0.0035714285714285713,
-  "seconds_per_document": 21.831919825000416,
+  "seconds_per_document": 37.1741164749983,
   "document_type_metrics": {
     "administrative": {
       "tp": 6,
@@ -249,7 +249,7 @@
       "file": "administrative_01.png",
       "expected_type": "administrative",
       "got_type": "administrative",
-      "seconds": 38.45088579994626,
+      "seconds": 58.08641260000877,
       "fields": {
         "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH AN BÌNH",
         "number_symbol": "125/SGDĐT-VP",
@@ -277,7 +277,7 @@
       "file": "administrative_02.png",
       "expected_type": "administrative",
       "got_type": "administrative",
-      "seconds": 38.692644299939275,
+      "seconds": 60.787815000046976,
       "fields": {
         "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH MINH HẢI",
         "number_symbol": "126/SGDĐT-TCCB",
@@ -305,7 +305,7 @@
       "file": "administrative_03.png",
       "expected_type": "administrative",
       "got_type": "administrative",
-      "seconds": 33.6374639000278,
+      "seconds": 57.22481369995512,
       "fields": {
         "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH TÂN LỘC",
         "number_symbol": "127/SGDĐT-GDTrH",
@@ -333,7 +333,7 @@
       "file": "administrative_04.png",
       "expected_type": "administrative",
       "got_type": "administrative",
-      "seconds": 44.0009948000079,
+      "seconds": 63.20774149999488,
       "fields": {
         "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH HÒA PHÚC",
         "number_symbol": "128/SGDĐT-VP",
@@ -361,7 +361,7 @@
       "file": "administrative_05.png",
       "expected_type": "administrative",
       "got_type": "administrative",
-      "seconds": 47.05908790009562,
+      "seconds": 66.34246900002472,
       "fields": {
         "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH BÌNH MINH",
         "number_symbol": "129/SGDĐT-TCCB",
@@ -389,7 +389,7 @@
       "file": "administrative_06.png",
       "expected_type": "administrative",
       "got_type": "administrative",
-      "seconds": 30.67068300000392,
+      "seconds": 47.9252453999361,
       "fields": {
         "issuing_body": "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH ĐÔNG PHÚ",
         "number_symbol": "130/SGDĐT-GDTrH",
@@ -417,7 +417,7 @@
       "file": "citizen_id_01.png",
       "expected_type": "citizen_id",
       "got_type": "citizen_id",
-      "seconds": 14.899657899979502,
+      "seconds": 29.6995952000143,
       "fields": {
         "number": "000124500000",
         "full_name": "NGUYỄN MAI ANH",
@@ -443,7 +443,7 @@
       "file": "citizen_id_02.png",
       "expected_type": "citizen_id",
       "got_type": "citizen_id",
-      "seconds": 15.086363499984145,
+      "seconds": 27.818453799933195,
       "fields": {
         "number": "000124500001",
         "full_name": "TRẦN QUỐC BẢO",
@@ -469,7 +469,7 @@
       "file": "citizen_id_03.png",
       "expected_type": "citizen_id",
       "got_type": "citizen_id",
-      "seconds": 15.37449179997202,
+      "seconds": 27.339501500013284,
       "fields": {
         "number": "000124500002",
         "full_name": "LÊ MINH CHÂU",
@@ -495,7 +495,7 @@
       "file": "citizen_id_04.png",
       "expected_type": "citizen_id",
       "got_type": "citizen_id",
-      "seconds": 17.20524379995186,
+      "seconds": 27.303791599930264,
       "fields": {
         "number": "000124500003",
         "full_name": "PHẠM GIA HUY",
@@ -521,7 +521,7 @@
       "file": "citizen_id_05.png",
       "expected_type": "citizen_id",
       "got_type": "citizen_id",
-      "seconds": 16.83566029998474,
+      "seconds": 25.906165599939413,
       "fields": {
         "number": "000124500004",
         "full_name": "ĐỖ THẢO LINH",
@@ -547,7 +547,7 @@
       "file": "citizen_id_06.png",
       "expected_type": "citizen_id",
       "got_type": "citizen_id",
-      "seconds": 18.00823150004726,
+      "seconds": 27.287845500046387,
       "fields": {
         "number": "000124500005",
         "full_name": "VŨ ĐỨC THÀNH",
@@ -573,7 +573,7 @@
       "file": "birth_certificate_01.png",
       "expected_type": "birth_certificate",
       "got_type": "birth_certificate",
-      "seconds": 15.234814399969764,
+      "seconds": 22.820564900059253,
       "fields": {
         "number": "KS-241/2020",
         "full_name": "Nguyễn Mai Anh",
@@ -602,7 +602,7 @@
       "file": "birth_certificate_02.png",
       "expected_type": "birth_certificate",
       "got_type": "birth_certificate",
-      "seconds": 13.160212300019339,
+      "seconds": 22.768288400024176,
       "fields": {
         "number": "KS-242/2021",
         "full_name": "Trần Quốc Bảo",
@@ -632,7 +632,7 @@
       "file": "birth_certificate_03.png",
       "expected_type": "birth_certificate",
       "got_type": "birth_certificate",
-      "seconds": 12.83723199996166,
+      "seconds": 24.386380000039935,
       "fields": {
         "number": "KS-243/2022",
         "full_name": "Lê Minh Châu",
@@ -662,7 +662,7 @@
       "file": "birth_certificate_04.png",
       "expected_type": "birth_certificate",
       "got_type": "birth_certificate",
-      "seconds": 12.01682559994515,
+      "seconds": 28.37073139997665,
       "fields": {
         "number": "KS-244/2023",
         "full_name": "Phạm Gia Huy",
@@ -692,7 +692,7 @@
       "file": "birth_certificate_05.png",
       "expected_type": "birth_certificate",
       "got_type": "birth_certificate",
-      "seconds": 12.937844599946402,
+      "seconds": 28.43107109994162,
       "fields": {
         "number": "KS-245/2024",
         "full_name": "Đỗ Thảo Linh",
@@ -722,7 +722,7 @@
       "file": "birth_certificate_06.png",
       "expected_type": "birth_certificate",
       "got_type": "birth_certificate",
-      "seconds": 12.922163600102067,
+      "seconds": 29.40915799990762,
       "fields": {
         "number": "KS-246/2025",
         "full_name": "Vũ Đức Thành",
@@ -752,7 +752,7 @@
       "file": "driver_license_01.png",
       "expected_type": "driver_license",
       "got_type": "driver_license",
-      "seconds": 17.987349699949846,
+      "seconds": 42.985577700077556,
       "fields": {
         "number": "000248000100",
         "full_name": "NGUYỄN MAI ANH",
@@ -778,7 +778,7 @@
       "file": "driver_license_02.png",
       "expected_type": "driver_license",
       "got_type": "driver_license",
-      "seconds": 18.547022100072354,
+      "seconds": 38.56201830005739,
       "fields": {
         "number": "000248000137",
         "full_name": "TRẦN QUỐC BẢO",
@@ -804,7 +804,7 @@
       "file": "driver_license_03.png",
       "expected_type": "driver_license",
       "got_type": "driver_license",
-      "seconds": 22.099995400058106,
+      "seconds": 33.598006499931216,
       "fields": {
         "number": "000248000174",
         "full_name": "LÊ MINH CHÂU",
@@ -830,7 +830,7 @@
       "file": "driver_license_04.png",
       "expected_type": "driver_license",
       "got_type": "driver_license",
-      "seconds": 19.565055700019002,
+      "seconds": 42.75033010006882,
       "fields": {
         "number": "000248000211",
         "full_name": "PHẠM GIA HUY",
@@ -856,7 +856,7 @@
       "file": "driver_license_05.png",
       "expected_type": "driver_license",
       "got_type": "driver_license",
-      "seconds": 16.521718699950725,
+      "seconds": 26.791102100047283,
       "fields": {
         "number": "000248000248",
         "full_name": "ĐỖ THẢO LINH",
@@ -882,7 +882,7 @@
       "file": "driver_license_06.png",
       "expected_type": "driver_license",
       "got_type": "driver_license",
-      "seconds": 20.21443320007529,
+      "seconds": 32.375716499984264,
       "fields": {
         "number": "000248000285",
         "full_name": "VŨ ĐỨC THÀNH",

@@ -54,3 +54,11 @@ def test_citizen_card_values_without_readable_labels():
     lines.append(at("000999888777", 389, 800, 880, 850))
     values = {field.name: field.value for field in extract(lines, DocType.citizen_id).fields}
     assert values["number"] is None
+
+
+def test_two_line_address_starting_far_right_of_label():
+    lines = [line for line in CARD if not line.text.startswith("P. Minh")]
+    lines += [at("Thôn Trung", 1000, 415, 1180, 452), at("X. Bình An, H. Đông Phú", 600, 455, 1161, 483)]
+    lines.sort(key=lambda line: line.bbox.y0)
+    fields = {field.name: field.value for field in extract(lines, DocType.driver_license).fields}
+    assert fields["place_of_residence"] == "Thôn Trung X. Bình An, H. Đông Phú"

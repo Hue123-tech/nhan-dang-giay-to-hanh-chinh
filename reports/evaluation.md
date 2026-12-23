@@ -11,7 +11,7 @@ Số liệu dưới đây đến từ ảnh tổng hợp và không đại diệ
 | F1 trên tất cả các trường | 98,8% |
 | CER trên giá trị trường | 0,1% |
 | WER trên giá trị trường | 0,4% |
-| Thời gian mỗi giấy tờ | 21,8 giây |
+| Thời gian mỗi giấy tờ | 37,2 giây |
 
 ## Trích xuất theo loại giấy tờ
 

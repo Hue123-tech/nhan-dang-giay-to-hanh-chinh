@@ -51,13 +51,15 @@ Chuẩn bị trước 10 phút: chạy `run.bat`, tải thử một ảnh để 
 | Trường đúng hoàn toàn | 207/210 (98,6%) | 33/36 (91,7%) |
 | F1 | 98,8% | 91,7% |
 | CER (ký tự sai) | 0,1% | 1,9% |
-| Thời gian mỗi giấy tờ | 21,8 giây | 20,4 giây |
+| Thời gian mỗi giấy tờ | 37,2 giây | 38,2 giây |
 
 Một trường chỉ được tính đúng khi khớp từng ký tự, kể cả dấu và chữ hoa. Phần lớn lỗi là sai dấu hoặc sai chữ hoa, ví dụ "ĐÀO TẠO" thành "DÀO TẠO".
 
 **Thử trên thẻ thật (5 ảnh chụp: 4 căn cước, 1 giấy phép lái xe):** đúng 39/40 trường (không xét dấu phẩy và chữ hoa, chữ thường), nhận đúng loại cả 5 ảnh. Ba trong bốn ảnh căn cước đọc được mã QR nên số, họ tên, ngày sinh, giới tính và nơi thường trú được lấy theo QR. Lỗi còn lại là mất dấu trong tên ở ảnh bị lóa, không đọc được QR. Ảnh thật có thông tin cá nhân nên không đưa vào mã nguồn.
 
-**Phải nói rõ:** hai bộ trong bảng là ảnh tự tạo, còn 5 ảnh thật là quá ít để kết luận. Tất cả các ảnh, kể cả ảnh thật, đều đã được xem trong lúc sửa chương trình, nên đây không phải kết quả trên dữ liệu hoàn toàn mới. Bộ thứ hai chỉ có 4 ảnh, chưa đủ để kết luận chắc chắn.
+**Thử thêm 5 ảnh khác (2 căn cước, 1 giấy phép lái xe, 1 giấy khai sinh mẫu cũ, 1 nghị định):** lần đầu có 4 ảnh bị sai hoặc thiếu thông tin, trong đó nghị định bị nhận nhầm thành căn cước vì "Căn cứ" gần giống "Căn cước". Sau khi sửa, nhận đúng loại cả 5 ảnh và đúng 38/40 trường (cũng không xét chữ hoa, chữ thường). Hai lỗi còn lại là một chữ số trong ngày hết hạn và một dấu trong quê quán. Căn cước hết hạn đúng ngày sinh nhật, nên khi hai ngày lệch nhau chương trình đánh dấu để người dùng kiểm tra.
+
+**Phải nói rõ:** hai bộ trong bảng là ảnh tự tạo, còn 10 ảnh thật là quá ít để kết luận. Tất cả các ảnh, kể cả ảnh thật, đều đã được xem trong lúc sửa chương trình, nên đây không phải kết quả trên dữ liệu hoàn toàn mới. Bộ thứ hai chỉ có 4 ảnh, chưa đủ để kết luận chắc chắn.
 
 Chi tiết ở `reports/evaluation.md` và `reports/evaluation_bo_cuc_khac.md`.
 
@@ -114,7 +116,7 @@ Trả lời đúng sự thật và theo quy định của môn. Quan trọng là
 - OCR còn nhầm dấu và chữ hoa, chữ thường.
 - Khuôn thẻ mới có cho căn cước gắn chip và giấy phép lái xe nhựa. Mẫu thẻ "Căn cước" mới từ 2024 chưa được thử.
 - Ảnh bị lóa đèn có thể mất chữ. Chưa đọc mặt sau thẻ và chữ viết tay. Dấu mộc hoặc chữ ký đè lên chữ có thể gây sai.
-- Chạy bằng CPU nên chậm, khoảng 20 giây một trang trên máy đã đo; máy đang bận có thể lâu hơn.
+- Chạy bằng CPU nên chậm, khoảng 20 đến 40 giây một trang trên máy đã đo, tùy máy đang rảnh hay bận.
 
 **Hướng phát triển:** thu thập ảnh thật đã được đồng ý và che thông tin, huấn luyện thêm VietOCR, bổ sung loại giấy tờ, thêm đăng nhập và mã hóa dữ liệu.
 

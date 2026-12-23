@@ -20,9 +20,11 @@ FIELDS = (
     ("signer", "Người ký"),
     ("signer_title", "Chức vụ"),
 )
-TITLES = ("quyết định", "thông báo", "tờ trình", "báo cáo", "kế hoạch", "công văn", "giấy mời", "biên bản")
-SYMBOLS = {"QĐ": "quyết định", "TB": "thông báo", "TTr": "tờ trình", "BC": "báo cáo", "KH": "kế hoạch", "GM": "giấy mời", "BB": "biên bản"}
-AGENCY_WORDS = ("uy ban", "ubnd", "hoi dong", "bo", "so", "tong cuc", "cuc", "chi cuc", "truong", "dai hoc", "hoc vien",
+TITLES = ("quyết định", "thông báo", "tờ trình", "báo cáo", "kế hoạch", "công văn", "giấy mời", "biên bản",
+          "nghị định", "nghị quyết", "thông tư", "chỉ thị")
+SYMBOLS = {"QĐ": "quyết định", "TB": "thông báo", "TTr": "tờ trình", "BC": "báo cáo", "KH": "kế hoạch", "GM": "giấy mời", "BB": "biên bản",
+           "NĐ": "nghị định", "NQ": "nghị quyết", "TT": "thông tư", "CT": "chỉ thị"}
+AGENCY_WORDS = ("chinh phu", "quoc hoi", "thu tuong", "uy ban", "ubnd", "hoi dong", "bo", "so", "tong cuc", "cuc", "chi cuc", "truong", "dai hoc", "hoc vien",
                 "phong", "ban", "van phong", "trung tam", "vien", "benh vien", "cong an", "cong ty", "tap doan", "tong cong ty")
 BODY_STARTS = ("kinh gui", "can cu", "xet de nghi", "theo de nghi", "dieu 1", "noi nhan")
 NUMBER = re.compile(r"\d+\s*/\s*(?:\d{4}\s*/\s*)?[A-ZĐ][\wĐđ&./-]*")
@@ -164,7 +166,11 @@ def find_footer(lines: list[OcrLine], height: float) -> tuple[OcrLine | None, li
     top = min(line.bbox.y0 for line in on_page)
     bottom = max(line.bbox.y1 for line in on_page)
     middle = (min(line.bbox.x0 for line in on_page) + max(line.bbox.x1 for line in on_page)) / 2
-    start = marker.bbox.y0 - height * 2 if marker else top
+    if marker:
+        start = marker.bbox.y0 - height * 2
+    else:
+        # Trang đầu không có "Nơi nhận" thì nửa trên là quốc hiệu và tên loại, không phải chữ ký.
+        start = top + (bottom - top) * 0.5 if page == lines[0].page else top
     signature = [line for line in on_page if line.bbox.y0 >= start and center(line) >= middle]
     return recipient_marker, signature
 

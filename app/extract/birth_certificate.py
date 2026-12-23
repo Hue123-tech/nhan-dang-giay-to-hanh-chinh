@@ -1,7 +1,10 @@
 """Trích xuất giấy khai sinh."""
 
-from app.extract.base import read_field, split_lines
+import re
+
+from app.extract.base import fill_offset, line_height, read_field, split_lines
 from app.schemas import Field, OcrLine
+from app.text import fold_text
 
 FIELDS = (
     ("number", "Số", "text", ("Số",)),
@@ -30,5 +33,25 @@ def extract_fields(lines: list[OcrLine]) -> list[Field]:
     segments = split_lines(lines, labels)
     first_parent = next((i for i, item in enumerate(segments) if item.label in PARENTS), len(segments))
     child = segments[:first_parent]
-    return [read_field(name, label, kind, child if name in CHILD_ONLY else segments, segments, lines)
-            for name, label, kind, _ in FIELDS]
+    offset = fill_offset(segments, line_height(lines)) if lines else 0
+    fields = [read_field(name, label, kind, child if name in CHILD_ONLY else segments, segments, lines, offset)
+              for name, label, kind, _ in FIELDS]
+    if fields[0].value is None:
+        fill_number(fields[0], lines)
+    return fields
+
+
+def fill_number(field: Field, lines: list[OcrLine]) -> None:
+    """Mẫu cũ ghi số viết tay ngay trên dòng "Quyển số", chữ "Số" thường không đọc được."""
+    book = next((line for line in lines if fold_text(line.text).startswith("quyen so")), None)
+    if book is None:
+        return
+    height = book.bbox.y1 - book.bbox.y0
+    for index, line in enumerate(lines):
+        above = book.bbox.y0 - line.bbox.y1
+        overlap = line.bbox.x0 < book.bbox.x1 and line.bbox.x1 > book.bbox.x0
+        if re.fullmatch(r"\d{1,5}(?:/\d{4})?", line.text.strip()) and overlap and -height * 0.5 <= above <= height:
+            field.value = field.raw = line.text.strip()
+            field.confidence = round(max(0.0, min(1.0, line.confidence)), 3)
+            field.line_indexes = [index]
+            return

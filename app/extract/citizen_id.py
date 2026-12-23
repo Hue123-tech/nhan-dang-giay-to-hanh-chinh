@@ -24,7 +24,17 @@ def extract_fields(lines: list[OcrLine]) -> list[Field]:
     segments = split_lines(lines, labels)
     fields = [read_field(name, label, kind, segments, segments, lines) for name, label, kind, _ in FIELDS]
     fill_without_label(fields, lines)
+    check_expiry(fields)
     return fields
+
+
+def check_expiry(fields: list[Field]) -> None:
+    """Thẻ hết hạn đúng ngày sinh nhật. Lệch ngày hoặc tháng thì một trong hai ngày bị đọc sai, cần người kiểm tra."""
+    by_name = {field.name: field for field in fields}
+    birth, expiry = by_name["date_of_birth"], by_name["valid_until"]
+    if birth.value and expiry.value and birth.value[4:] != expiry.value[4:]:
+        for field in (birth, expiry):
+            field.confidence = min(field.confidence, 0.5)
 
 
 def fill_without_label(fields: list[Field], lines: list[OcrLine]) -> None:

@@ -72,3 +72,41 @@ def test_real_card_layout_with_misread_slashes():
         "nationality": "Việt Nam", "place_of_origin": "Xã Bình An, Đông Phú",
         "place_of_residence": "Thôn Trung Xã Bình An, Đông Phú", "valid_until": "2026-05-04",
     }
+
+
+def test_badly_misread_english_label_is_removed():
+    lines = [line("Họ và tên [Fuái name", y=50), line("ĐỖ THỊ MẪU", y=74), line("Ngày sinh: 01/02/2000", y=110)]
+    assert fields(lines)["full_name"].value == "ĐỖ THỊ MẪU"
+
+
+def test_filled_in_form_with_values_above_label_line():
+    """Mẫu khai sinh cũ: chữ điền nằm cao hơn nhãn, số ghi tay trên dòng Quyển số."""
+    def at(text, x0, y0, x1, y1):
+        return OcrLine(text=text, bbox=BBox(x0=x0, y0=y0, x1=x1, y1=y1), confidence=.9)
+
+    lines = [
+        at("152", 837, 74, 954, 116), at("Quyền số: 02", 837, 111, 993, 149), at("GIẤY KHAI SINH", 380, 299, 741, 352),
+        at("ĐỖ THỊ MẪU", 409, 408, 713, 449), at("Giới tính: nữ", 748, 426, 924, 459), at("Họ và tên", 118, 430, 256, 460),
+        at("04/5/2011", 447, 455, 565, 486), at("Ngày, tháng, năm sinh", 116, 470, 357, 506),
+        at("Bệnh viện Đông Phú", 411, 529, 807, 581), at("Nơi sinh:", 118, 551, 220, 579),
+        at("Kinh", 308, 567, 374, 600), at("Việt Nam", 682, 576, 797, 616),
+        at("Quốc tịch", 526, 593, 639, 623), at("Dân tộc", 118, 595, 212, 623),
+        at("ĐỖ VĂN GIẢ", 448, 621, 682, 656), at("Họ và tên cha;", 120, 636, 278, 663),
+        at("TRẦN THỊ THỬ", 439, 789, 757, 832), at("Họ và tên mẹ:", 118, 802, 277, 831),
+    ]
+    data = {name: field.value for name, field in fields(lines, DocType.birth_certificate).items()}
+    assert data["number"] == "152"
+    assert data["place_of_birth"] == "Bệnh viện Đông Phú"
+    assert data["ethnicity"] == "Kinh"
+    assert data["nationality"] == "Việt Nam"
+    assert (data["father_full_name"], data["mother_full_name"]) == ("ĐỖ VĂN GIẢ", "TRẦN THỊ THỬ")
+
+
+def test_expiry_not_on_birthday_is_flagged_for_review():
+    def confidence(expiry):
+        data = fields([line("Ngày sinh: 04/05/2001", y=50), line(f"Có giá trị đến: {expiry}", y=110)])
+        assert data["valid_until"].value is not None
+        return data["valid_until"].confidence
+
+    assert confidence("04/05/2026") > 0.8
+    assert confidence("09/05/2026") <= 0.5

@@ -15,6 +15,8 @@ from app.text import find_label, fold_text, normalize_text, parse_date
 ENGLISH_WORDS = ("no", "full", "name", "date", "of", "birth", "ofbirth", "sex", "nationality", "place",
                  "origin", "oforigin", "residence", "ofresidence", "expiry", "ofexpiry",
                  "expires", "address", "class")
+ENGLISH_LABELS = ("full name", "date of birth", "sex", "nationality", "place of origin", "place of residence",
+                  "address", "class", "expires", "date of expiry")
 LABEL_MARKS = " :;.-"
 LICENSE_CLASS = r"\b(?:A[1-4]?|B[12E]?|C1E|C[1E]?|D[12]E|D[12E]?|F[BCDE]2?)\b"
 
@@ -55,9 +57,9 @@ def is_english_label(word: str) -> bool:
 def strip_english(text: str) -> str:
     """Bỏ phần nhãn tiếng Anh như "/ Full name:" đứng trước giá trị.
 
-    Dấu "/" in nghiêng trên thẻ thật hay bị đọc thành "I", "l", "1", "7", "|" hoặc mất hẳn.
+    Dấu "/" in nghiêng trên thẻ thật hay bị đọc thành "I", "l", "1", "7", "|", "[" hoặc mất hẳn.
     """
-    separator = re.match(r"\s*(?:/|[Il17|](?=\s))?", text)
+    separator = re.match(r"\s*(?:[/\\\[\](]|[Il17|](?=\s))?", text)
     rest = text[separator.end():]
     found = False
     while word := re.match(r"[\s.:]*([A-Za-z]+)(?!\w)", rest):
@@ -65,6 +67,15 @@ def strip_english(text: str) -> str:
             break
         rest = rest[word.end():]
         found = True
+    if not found and separator.group().strip():
+        # Cả cụm bị đọc méo, ví dụ "[Fuái name" thay cho "/ Full name".
+        words = list(re.finditer(r"\S+", rest))
+        for label in ENGLISH_LABELS:
+            size = len(label.split())
+            if len(words) >= size:
+                start = fold_text(rest[:words[size - 1].end()]).strip(LABEL_MARKS)
+                if len(label) >= 7 and SequenceMatcher(None, start, label).ratio() >= 0.7:
+                    return rest[words[size - 1].end():].strip(LABEL_MARKS)
     if not found and separator.group().strip() != "/":
         return text.strip(LABEL_MARKS)
     return rest.strip(LABEL_MARKS)
@@ -111,17 +122,38 @@ def next_below(current: Segment, left: float, segments: list[Segment], max_gap: 
     return nearest if nearest and nearest.label is None else None
 
 
-def next_right(current: Segment, segments: list[Segment], height: float) -> Segment | None:
-    """Đoạn kế bên phải trên cùng hàng. Gặp nhãn khác thì dừng."""
+def next_right(current: Segment, segments: list[Segment], height: float, reach: float = 8,
+               offset: float = 0, slack: float = 0.6) -> Segment | None:
+    """Đoạn kế bên phải trên cùng hàng. Gặp nhãn khác thì dừng.
+
+    offset là độ lệch dọc chung giữa chữ điền vào và nhãn in sẵn trên mẫu giấy.
+    """
     middle = (current.y0 + current.y1) / 2
     right = [item for item in segments
-             if item.page == current.page and item is not current and -height * 0.5 <= item.x0 - current.x1 <= height * 8
-             and abs((item.y0 + item.y1) / 2 - middle) <= height * 0.6]
+             if item.page == current.page and item is not current and -height * 0.5 <= item.x0 - current.x1 <= height * reach
+             and abs((item.y0 + item.y1) / 2 - middle - (0 if item.label else offset)) <= height * slack]
+    # Chữ cao gấp đôi nhãn là con dấu hoặc chữ đóng chìm, không phải thông tin điền vào.
+    right = [item for item in right if item.y1 - item.y0 <= 2 * max(height, current.y1 - current.y0)]
     nearest = min(right, key=lambda item: item.x0, default=None)
     return nearest if nearest and nearest.label is None else None
 
 
-def read_value(label: Segment, segments: list[Segment], height: float, kind: str) -> tuple[str, list[int]]:
+def fill_offset(segments: list[Segment], height: float) -> float:
+    """Độ lệch dọc giữa chữ điền và nhãn. Chữ viết tay hoặc đánh máy thường không nằm đúng hàng in sẵn."""
+    shifts = []
+    for label in segments:
+        if label.label is None or label.text:
+            continue
+        middle = (label.y0 + label.y1) / 2
+        near = [(item.y0 + item.y1) / 2 - middle for item in segments
+                if item.label is None and item.page == label.page and 0 <= item.x0 - label.x1 <= height * 8]
+        near = [shift for shift in near if abs(shift) <= height]
+        if near:
+            shifts.append(min(near, key=abs))
+    return statistics.median(shifts) if len(shifts) >= 4 else 0.0
+
+
+def read_value(label: Segment, segments: list[Segment], height: float, kind: str, offset: float = 0) -> tuple[str, list[int]]:
     """Đọc giá trị của một nhãn, trả về chữ và các dòng OCR đã dùng."""
     multiline = kind in ("multiline", "indented")
     # Địa chỉ trên giấy phép lái xe in lùi vào so với nhãn.
@@ -130,7 +162,10 @@ def read_value(label: Segment, segments: list[Segment], height: float, kind: str
     used = [label.line_index]
     current = label
     if not parts:
-        right = next_right(label, segments, height)
+        if kind == "indented":
+            right = next_right(label, segments, height, reach=16, slack=1.2)
+        else:
+            right = next_right(label, segments, height, offset=offset)
         below = next_below(label, label.x0, segments, height * 2, height, indent)
         found = next((item for item in (right, below) if item and convert(item.text, kind)), None)
         if not found:
@@ -165,6 +200,8 @@ def convert(value: str, kind: str) -> str | None:
         return digits if re.fullmatch(r"\d{12}", digits) else None
     if kind == "nationality" and fold_text(value) == "viet":
         return "Việt Nam"
+    if kind == "indented":
+        return value if " " in value.strip() else None  # Địa chỉ luôn có từ hai từ trở lên.
     if kind == "expiry":
         return "Không thời hạn" if "khong thoi han" in fold_text(value) else parse_date(value)
     if kind == "license_class":
@@ -176,12 +213,12 @@ def convert(value: str, kind: str) -> str | None:
 
 
 def read_field(name: str, label: str, kind: str, segments: list[Segment], all_segments: list[Segment],
-               lines: list[OcrLine]) -> Field:
+               lines: list[OcrLine], offset: float = 0) -> Field:
     """Lấy trường từ nhãn đầu tiên cho giá trị hợp lệ. Không tìm thấy thì để trống."""
     for segment in segments:
         if segment.label != name:
             continue
-        raw, used = read_value(segment, all_segments, line_height(lines), kind)
+        raw, used = read_value(segment, all_segments, line_height(lines), kind, offset)
         value = convert(raw, kind)
         if value:
             confidence = min(max(0.0, min(1.0, lines[i].confidence)) for i in used)

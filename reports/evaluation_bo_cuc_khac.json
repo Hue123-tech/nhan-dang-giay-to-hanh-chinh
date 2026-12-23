@@ -3,7 +3,7 @@
   "document_type_accuracy": 1.0,
   "cer_on_field_values": 0.01904761904761905,
   "wer_on_field_values": 0.03816793893129771,
-  "seconds_per_document": 20.39292062498862,
+  "seconds_per_document": 38.17464197502704,
   "document_type_metrics": {
     "administrative": {
       "tp": 2,
@@ -233,7 +233,7 @@
       "file": "letter.png",
       "expected_type": "administrative",
       "got_type": "administrative",
-      "seconds": 33.72405969991814,
+      "seconds": 62.52843200007919,
       "fields": {
         "issuing_body": "CỤC THỦY LỢI MIỀN BẮC",
         "number_symbol": "1208/TLMB-KHTC",
@@ -261,7 +261,7 @@
       "file": "decision.png",
       "expected_type": "administrative",
       "got_type": "administrative",
-      "seconds": 19.119729800033383,
+      "seconds": 36.07821419998072,
       "fields": {
         "issuing_body": "TRƯỜNG THPT ĐỒI THÔNG",
         "number_symbol": "36/QĐ-THPTĐT",
@@ -289,7 +289,7 @@
       "file": "cccd.png",
       "expected_type": "citizen_id",
       "got_type": "citizen_id",
-      "seconds": 10.500629600021057,
+      "seconds": 21.115008300053887,
       "fields": {
         "number": "000987654321",
         "full_name": "ĐẶNG HOÀNG YẾN NHI",
@@ -315,7 +315,7 @@
       "file": "birth.png",
       "expected_type": "birth_certificate",
       "got_type": "birth_certificate",
-      "seconds": 18.227263399981894,
+      "seconds": 32.97691339999437,
       "fields": {
         "number": "58/2023",
         "full_name": "PHAN TUỆ LÂM",
